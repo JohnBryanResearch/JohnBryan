@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JohnBryan | Academic Releases & Research Papers</title>
+    
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES & THEMING --- */
+        :root {
+            --bg-dark: #07090e;
+            --bg-card: #0e131f;
+            --bg-accent: #151d30;
+            --primary: #6366f1; /* Indigo */
+            --secondary: #a855f7; /* Purple */
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- CSS RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- LAYOUT WRAPPER --- */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* --- SCROLL REVEAL TRANSITIONS --- */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: var(--transition-smooth);
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HEADER NAVIGATION --- */
+        header {
+            background-color: rgba(7, 9, 14, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.25rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+        }
+
+        header.scrolled {
+            padding: 0.9rem 0;
+            background-color: rgba(7, 9, 14, 0.95);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Brand & Logo on Left */
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1001;
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+            background: linear-gradient(135deg, #ffffff 30%, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Nav Menu */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.75rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: #ffffff;
+        }
+
+        /* Mobile Hamburger Icon */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 5px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background-color: #ffffff;
+            transition: var(--transition-smooth);
+        }
+
+        /* Toggle Active Transformation */
+        .nav-toggle.open span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .nav-toggle.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav-toggle.open span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* --- HERO HEADER / ARCHIVE INTRO --- */
+        .archive-hero {
+            padding: 180px 0 60px;
+            background: radial-gradient(circle at 50% 10%, rgba(99, 102, 241, 0.1) 0%, transparent 60%);
+            text-align: center;
+            position: relative;
+        }
+
+        .archive-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        .archive-hero h1 span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .archive-hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* --- DYNAMIC SEARCH BAR --- */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-wrapper {
+            display: flex;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 50px;
+            padding: 0.5rem 0.5rem 0.5rem 1.75rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transition: var(--transition-smooth);
+        }
+
+        .search-wrapper:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-family: inherit;
+            width: 100%;
+            padding-right: 1rem;
+        }
+
+        .search-input::placeholder {
+            color: #4b5563;
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 50px;
+            padding: 0.9rem 1.8rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-btn:hover {
+            opacity: 0.95;
+            transform: scale(1.02);
+        }
+
+        .search-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+        }
+
+        /* --- MAIN SECTION LAYOUT --- */
+        .archive-main {
+            padding: 60px 0 120px;
+            flex-grow: 1;
+        }
+
+        .papers-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            margin-top: 2rem;
+        }
+
+        /* Empty/No results style */
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 5rem 0;
+            background: var(--bg-card);
+            border-radius: 24px;
+            border: 1px dashed rgba(255, 255, 255, 0.08);
+        }
+
+        .no-results h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .no-results p {
+            color: var(--text-muted);
+        }
+
+        /* --- RESEARCH PAPER LAYOUT CARD --- */
+        .paper-card {
+            background: var(--bg-card);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            transition: var(--transition-smooth);
+        }
+
+        .paper-card:hover {
+            border-color: rgba(99, 102, 241, 0.2);
+            box-shadow: 0 30px 60px rgba(99, 102, 241, 0.1);
+        }
+
+        .paper-header {
+            padding: 3rem 3rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .badge-academic {
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .paper-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.35rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.25;
+            max-width: 850px;
+            margin-bottom: 1rem;
+        }
+
+        .paper-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-author {
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .dot-divider {
+            width: 4px;
+            height: 4px;
+            background-color: var(--text-muted);
+            border-radius: 50%;
+        }
+
+        /* Action Group Buttons */
+        .paper-actions {
+            display: flex;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        .btn-action {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-smooth);
+            border: none;
+        }
+
+        .btn-read-more {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: #ffffff;
+        }
+
+        .btn-read-more:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        .btn-download {
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-download:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Abstract/Brief Area */
+        .paper-brief {
+            padding: 2rem 3rem;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .paper-brief h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .paper-brief p {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: #ffffff;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        /* Expandable Extended Body Content */
+        .paper-full-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            background-color: rgba(7, 9, 14, 0.4);
+        }
+
+        .paper-full-body.expanded {
+            max-height: 15000px; /* robust limit for heavy document load */
+        }
+
+        .full-body-content {
+            padding: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .section-block {
+            margin-bottom: 3rem;
+        }
+
+        .section-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-block h3 {
+            font-size: 1.6rem;
+            color: #ffffff;
+            margin-bottom: 1.25rem;
+            font-family: 'Playfair Display', serif;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 0.5rem;
+        }
+
+        .section-block h4 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .section-block p {
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .section-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Grid layout for structured insights */
+        .sub-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Subcard layout for detailed findings */
+        .sub-card {
+            background-color: var(--bg-accent);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .sub-card h4 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 1.25rem;
+            font-weight: 700;
+            margin-top: 0;
+        }
+
+        .sub-card li {
+            list-style: none;
+            position: relative;
+            padding-left: 20px;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .sub-card li::before {
+            content: '•';
+            color: var(--secondary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .sub-card li strong, .bullets-list li strong {
+            color: #ffffff;
+        }
+
+        .bullets-list {
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .bullets-list li {
+            list-style: none;
+            position: relative;
+            padding-left: 24px;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            font-size: 1.025rem;
+            line-height: 1.7;
+        }
+
+        .bullets-list li::before {
+            content: '•';
+            color: var(--primary);
+            position: absolute;
+            left: 5px;
+            font-weight: bold;
+        }
+
+        /* --- STREAMING_CHUNK: Styling layout tables and scroll containers... --- */
+        /* --- ACADEMIC DATABASE TABLES --- */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .academic-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(255, 255, 255, 0.01);
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .academic-table th, .academic-table td {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .academic-table th {
+            background-color: rgba(99, 102, 241, 0.1);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .academic-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .academic-table td {
+            color: var(--text-muted);
+        }
+
+        .academic-table tr:hover td {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.01);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #05070a;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 5rem 0 2.5rem;
+            margin-top: auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            align-items: start;
+        }
+
+        .footer-about {
+            max-width: 450px;
+        }
+
+        .footer-about .brand-logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-about p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-social-wrapper h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1.25rem;
+            text-align: right;
+        }
+
+        .social-row {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .social-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+
+        .social-circle svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .social-circle:hover {
+            color: #ffffff;
+            background-color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .footer-divider {
+            border: none;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-legal a {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-legal a:hover {
+            color: #ffffff;
+        }
+
+        .footer-copyright {
+            color: #4b5563;
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVENESS --- */
+        @media (max-width: 992px) {
+            .archive-hero h1 {
+                font-size: 2.75rem;
+            }
+
+            .sub-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2.5rem;
+            }
+
+            .footer-about {
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-social-wrapper h4 {
+                text-align: center;
+            }
+
+            .social-row {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .paper-header {
+                padding: 2rem 2rem 1.25rem;
+                flex-direction: column;
+            }
+
+            .paper-brief {
+                padding: 1.5rem 2rem;
+            }
+
+            .full-body-content {
+                padding: 2rem;
+            }
+
+            .paper-actions {
+                width: 100%;
+                justify-content: flex-start;
+                margin-top: 1rem;
+            }
+
+            /* Mobile Navigation Toggle */
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-dark);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                flex-direction: column;
+                gap: 0;
+                padding: 1.5rem 0;
+                transform: translateY(-150%);
+                opacity: 0;
+                transition: var(--transition-smooth);
+                z-index: 999;
+                pointer-events: none;
+            }
+
+            .nav-menu.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .nav-menu li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 1rem;
+                font-size: 1.05rem;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION -->
+    <header id="mainHeader">
+        <div class="container nav-container">
+            <a href="index.html" class="brand-logo">
+                <span class="brand-name">JohnBryan.</span>
+            </a>
+
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="#" class="nav-link active">Academic Release</a></li>
+                    <li><a href="opinion.html" class="nav-link">Opinions</a></li>
+                    <li><a href="stories.html" class="nav-link">Stories</a></li>
+                    <li><a href="business.html" class="nav-link">Business</a></li>
+                    <li><a href="pressrelease.html" class="nav-link">Press Release</a></li>
+                    <li><a href="index.html#about" class="nav-link">About Us</a></li>
+                    <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ARCHIVE HERO / SEARCH BANNER -->
+    <section class="archive-hero">
+        <div class="container">
+            <span class="badge-academic">Resource Archive</span>
+            <h1>Academic <span>Publications</span></h1>
+            <p>Peer-reviewed work, qualitative models, and socio-historical evaluations reflecting modernization, transit changes, and cultural evolution.</p>
+            
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search by research topic, title, or keyword..." aria-label="Search Academic releases">
+                    <button class="search-btn" id="searchBtn">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        Search
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARCHIVE MAIN CONTAINER -->
+    <main class="archive-main">
+        <div class="container">
+            
+            <div class="no-results" id="noResultsBlock">
+                <h3>No Research Found</h3>
+                <p>We couldn't find any papers matching that term. Please try search terms like "Modernization", "Bulacan", "Identity", "Anthropology", "Olaivar-Pascua", "Clark Museum" or "Telos".</p>
+            </div>
+
+            <div class="papers-grid" id="papersGrid">
+                
+                <!-- PRIMARY DETAILED RESEARCH RELEASE -->
+                <article class="paper-card scroll-reveal active" data-searchable="boop modernization king of the road bulacan jeepney val john bryan olaivar public transportation environment commuters driver">
+                    <div class="paper-header">
+                        <div>
+                            <span class="badge-academic">Qualitative Analysis</span>
+                            <h2 class="paper-title">The Modernization of the King of the Road in Bulacan</h2>
+                            <div class="paper-meta">
+                                <span class="meta-author">By Val John Bryan P. Olaivar</span>
+                                <div class="dot-divider"></div>
+                                <span>Published: May 2022</span>
+                                <div class="dot-divider"></div>
+                                <span>Bulacan Study</span>
+                            </div>
+                        </div>
+                        
+                        <div class="paper-actions">
+                            <button class="btn-action btn-read-more">
+                                <span>Read More</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                            <button class="btn-action btn-download" onclick="downloadPaper(1)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                Download Paper
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="paper-brief">
+                        <h4>Central Research Question</h4>
+                        <p>"Can e-jeepneys save the environment while ensuring public transportation remains equitable for ordinary drivers and commuters?"</p>
+                    </div>
+
+                    <div class="paper-full-body">
+                        <div class="full-body-content">
+                            <section class="section-block">
+                                <h3>Overview</h3>
+                                <p>The traditional jeepney has long reigned as the undisputed "King of the Road" and a symbol of Filipino culture. However, with rising traffic congestion, environmental concerns, and the implementation of the government’s Public Utility Vehicle Modernization Program (PUVMP), modern electric jeepneys (e-jeepneys) are rapidly transforming public transit.</p>
+                                <p>This qualitative study investigates how commuters and traditional jeepney drivers in Bulacan perceive and experience this major shift from classic vehicles to e-jeepneys.</p>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Key Takeaways & Findings</h3>
+                                <p>The research highlights a complex divide between the desire for modern convenience and the preservation of culture and livelihoods:</p>
+                                
+                                <div class="sub-grid">
+                                    <div class="sub-card">
+                                        <h4>1. In Favor of E-Jeepneys</h4>
+                                        <ul>
+                                            <li><strong>Commuter Comfort:</strong> Passengers strongly prefer e-jeepneys for their air-conditioning, wider seating capacities, and reduced overcrowding.</li>
+                                            <li><strong>Eco-Friendly Impact:</strong> Powered by electricity and solar panels, e-jeepneys drastically cut greenhouse gas emissions and eliminate heavy exhaust smoke.</li>
+                                            <li><strong>Modernized Operations:</strong> Cashless/contactless payment options (like Beep cards) offer safer, more hygienic, and convenient trips.</li>
+                                            <li><strong>Economic Boost:</strong> Improved public transit reduces private vehicle dependence, lowering traffic congestion and driving productivity.</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="sub-card">
+                                        <h4>2. Concerns & Opposition</h4>
+                                        <ul>
+                                            <li><strong>Cultural Loss:</strong> Traditional jeepneys represent decades of history and national identity. Replacing their classic look could mean losing an iconic cultural symbol.</li>
+                                            <li><strong>High Financial Barrier:</strong> E-jeepneys cost around ₱1 million or more. Without sufficient support, many traditional drivers fear permanent job loss.</li>
+                                            <li><strong>Limited Accessibility:</strong> Modernized units remain less common in peripheral rural areas compared to traditional routes.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Conclusions & Recommendations</h3>
+                                <p>While the study's null hypothesis was rejected—showing that Bulakenyos generally favor e-jeepneys for their comfort and green benefits—a successful transition requires balance:</p>
+                                <ul class="bullets-list">
+                                    <li><strong>Financial Assistance:</strong> Providing low-interest loans, subsidies, or equitable financing so traditional drivers aren't left behind.</li>
+                                    <li><strong>Cultural Design Integration:</strong> Retaining the iconic aesthetic of the traditional jeepney on modern e-jeepney exteriors.</li>
+                                    <li><strong>Gradual Phase-In:</strong> Allowing traditional jeepneys to operate alongside e-jeepneys during the infrastructure transition.</li>
+                                    <li><strong>Better Infrastructure:</strong> Expanding dedicated charging stations, proper terminals, and designated lanes across Bulacan.</li>
+                                </ul>
+                            </section>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- SECOND DETAILED RESEARCH RELEASE -->
+                <article class="paper-card scroll-reveal" data-searchable="analysis key events transformations shaping national identity history culture spanish american colonial revolution katipunan bonifacio aguinaldo malolos pre-colonial val john bryan olaivar">
+                    <div class="paper-header">
+                        <div>
+                            <span class="badge-academic">Historical Analysis</span>
+                            <h2 class="paper-title">An Analysis of Key Events and Transformations in the Shaping of National Identity</h2>
+                            <div class="paper-meta">
+                                <span class="meta-author">By Val John Bryan P. Olaivar</span>
+                                <div class="dot-divider"></div>
+                                <span>Published: November 2024</span>
+                                <div class="dot-divider"></div>
+                                <span>UP Diliman Extension (Pampanga)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="paper-actions">
+                            <button class="btn-action btn-read-more">
+                                <span>Read More</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                            <button class="btn-action btn-download" onclick="downloadPaper(2)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                Download Paper
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="paper-brief">
+                        <h4>Central Research Question</h4>
+                        <p>"How did centuries of pre-colonial traditions, colonial shifts, and revolutionary struggles shape the collective Filipino identity and nation-state?"</p>
+                    </div>
+
+                    <div class="paper-full-body">
+                        <div class="full-body-content">
+                            <section class="section-block">
+                                <h3>Overview</h3>
+                                <p>This historical analysis explores the pivotal eras that formed the foundation of modern Philippine society, from pre-colonial systems and foreign colonial periods to revolutionary movements and post-war nation-building. The work examines how Filipino identity continuously evolved through cultural adaptation, armed resistance, and diplomatic efforts.</p>
+                                <p style="font-style: italic; color: var(--secondary); font-size: 0.95rem;">Submitted to Prof. Roberto E. Reyes | University of the Philippines Diliman Extension in Pampanga</p>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Key Themes & Summary of Findings</h3>
+                                
+                                <h4>1. Cultural and Social Transformations: Pre-Colonial to Colonial Eras</h4>
+                                <p><strong>Pre-Colonial Foundations:</strong> Pre-colonial society was organized into decentralized barangay units led by datus, relying on strong community ties, oral literature, animist beliefs, and early maritime trade with neighboring Asian nations.</p>
+                                <p><strong>Islamic Influence:</strong> Introduced in the 14th century to Mindanao and Sulu, Islam introduced monotheism, organized legal structures via sultanates, and unique political and cultural traditions.</p>
+                                <p><strong>Spanish Colonization:</strong> Starting in 1565, Spanish rule centralized government, introduced Catholicism, and instituted the encomienda and hacienda systems, blending Western and indigenous practices into a distinct Filipino identity.</p>
+                                <p><strong>Core Values:</strong> Enduring cultural values such as <em>bayanihan</em> (community cooperation) and respect for family survived and adapted across these transitions.</p>
+
+                                <h4>2. Revolutionary Movements and the Pursuit of Independence</h4>
+                                <p><strong>The Katipunan (1896–1898):</strong> Founded by Andres Bonifacio, the movement relied on secret networks and grassroots mobilization for armed opposition against Spain. Internal leadership disputes later led to Emilio Aguinaldo assuming leadership.</p>
+                                <p><strong>The Malolos Republic (1899–1901):</strong> The First Philippine Republic attempted to establish a sovereign, democratic state anchored by the Malolos Constitution. Its progress was cut short by internal divisions and the outbreak of the Philippine-American War.</p>
+                                <p><strong>Strategies & Divergence:</strong> Bonifacio prioritized grassroots armed resistance, whereas Aguinaldo focused on formal state-building, diplomacy, and centralizing authority.</p>
+
+                                <h4>3. American Colonial Rule & Post-War Nation-Building</h4>
+                                <p><strong>Impact of American Rule (1898–1946):</strong> The United States introduced democratic public institutions, widespread public education, and infrastructure. However, economic policies like free trade created heavy market dependency and agricultural land inequalities.</p>
+                                <p><strong>Post-WWII Reconstruction:</strong> Following independence in 1946, the young republic faced severe physical destruction, economic fragility, and agrarian unrest (such as the Hukbalahap movement) rooted in colonial landholding systems.</p>
+
+                                <h4>4. Trade, Migration, and Global Connections</h4>
+                                <p><strong>Maritime Foundations:</strong> Early trade routes with China, India, and Southeast Asia brought goods, cultural exchanges, and migration long before European arrival.</p>
+                                <p><strong>Global Trade Networks:</strong> The Manila-Acapulco Galleon Trade under Spain integrated the Philippines into trans-Pacific commerce, shifting local production toward export cash crops like sugar, tobacco, and hemp.</p>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Major Conclusions</h3>
+                                <ul class="bullets-list">
+                                    <li><strong>Synthesized Identity:</strong> The modern Filipino identity is a dynamic synthesis of indigenous values (such as <em>bayanihan</em>), Islamic traditions, and Spanish and American cultural influences.</li>
+                                    <li><strong>Historical Continuity:</strong> Contemporary struggles for democracy, social justice, and land equity trace their roots directly back to colonial economic structures and revolutionary resistance movements.</li>
+                                    <li><strong>Resilience & Unity:</strong> Understanding the historical interplay between internal leadership dynamics and foreign intervention provides valuable lessons for fostering national unity and inclusive progress.</li>
+                                </ul>
+                            </section>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- THIRD DETAILED RESEARCH RELEASE -->
+                <article class="paper-card scroll-reveal" data-searchable="multidisciplinary human variation evolution social norms anthropology kayan neck rings child marriage incest cannibalism cloning saimiri kalinga neolithic diet sogie">
+                    <div class="paper-header">
+                        <div>
+                            <span class="badge-academic">Anthropological Paper</span>
+                            <h2 class="paper-title">A Multidisciplinary Analysis of Human Variation, Evolution, and Social Norms</h2>
+                            <div class="paper-meta">
+                                <span class="meta-author">By Val John Bryan P. Olaivar</span>
+                                <div class="dot-divider"></div>
+                                <span>Published: December 2025</span>
+                                <div class="dot-divider"></div>
+                                <span>UP Diliman Extension (Pampanga)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="paper-actions">
+                            <button class="btn-action btn-read-more">
+                                <span>Read More</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                            <button class="btn-action btn-download" onclick="downloadPaper(3)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                Download Paper
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="paper-brief">
+                        <h4>Central Research Question</h4>
+                        <p>"How do social norms, biological evolution, environmental adaptation, and global histories interact to shape human behavior and identity?"</p>
+                    </div>
+
+                    <div class="paper-full-body">
+                        <div class="full-body-content">
+                            <section class="section-block">
+                                <h3>Overview</h3>
+                                <p>This multidisciplinary paper combines cultural anthropology, genetics, primatology, and archaeology to analyze the complex systems governing human society and biological development. It contrasts legislative mandates with deep-rooted cultural taboos, maps patterns of primate biology, and reevaluates prehistoric human presence in the Philippines.</p>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Key Themes & Summary of Sections</h3>
+                                
+                                <h4>1. The Nature of Culture: Taboos, Legal Frameworks, and Cross-Cultural Norms</h4>
+                                <ul class="bullets-list">
+                                    <li><strong>Child Marriage & Forced Unions:</strong> Republic Act 11596 (2021) criminalizes child marriage in the Philippines, defining unions under 18 as void *ab initio*. Poverty and cultural tradition in regional communities create gaps in enforcement compared to Kyrgyz regions dealing with *ala kachuu* (bride kidnapping).</li>
+                                    <li><strong>Body Modification (Kayan Neck Rings):</strong> Coils worn by Kayan Lawhi women compress the collarbone and ribs, showcasing how aesthetic standards can conflict with modern concepts of bodily autonomy.</li>
+                                    <li><strong>Consanguineous Marriage & Incest:</strong> Evaluated alongside House Bill No. 4704 ("Anti-Incest Act"), contrasting local prohibitions with global societies where nearly 20% of the population favors consanguineous marriages.</li>
+                                    <li><strong>Cannibalism & Euthanasia:</strong> Addressed through the Revised Penal Code (Art. 248 on Murder and Art. 253 on Assisting Suicide), highlighting the ongoing friction between religious-legal boundaries and modern human rights.</li>
+                                </ul>
+
+                                <h4>2. Biology, Evolution, and Human Variation</h4>
+                                <p><strong>Ethics of Cloning:</strong> Human cloning is evaluated as an evolutionary vulnerability. Homogenous genetic profiles drastically lower survival rates during epidemics, matching the Cavendish banana's current struggle with Panama disease.</p>
+                                <p><strong>Phenotypic Diversity:</strong> A localized study of female UP Diliman students outlines physical variation (melanin, hair, bone structure) driven by polygenic inheritance, diverse Austronesian ancestry, and multi-generational intermarriage.</p>
+
+                                <h4>3. Primatology: The Genus Saimiri</h4>
+                                <p>Squirrel monkeys (<em>Saimiri</em>) are examined via skull and periocular pattern divisions—the "Roman type" (S. boliviensis) and "Gothic type" (S. sciureus). The paper traces their arboreal ecology, group behavior, and historical contributions as biomedical research models.</p>
+
+                                <h4>4. Human Evolution: The Kalinga Archaeological Discovery</h4>
+                                <p>The discovery of a 709,000-year-old butchery site in Kalinga, containing butchered <em>Rhinoceros philippinensis</em> remains and stone tools, dramatically revises Philippine prehistory. This pushes early hominin presence back from 67,000 years to nearly three-quarters of a million years ago, suggesting early maritime migration or accidental rafting of <em>Homo erectus</em>.</p>
+
+                                <h4>5. The Neolithic Evolution & Modern Diets</h4>
+                                <p>Evaluating a 5-day dietary record of Val John Bryan Olaivar, the paper highlights our deep dependence on early agricultural domestication (rice, domestic meats, wheat), showing modern industrial diet regimes as extensions of early Neolithic processes.</p>
+
+                                <h4>6. Urban Emergence, Architecture, and Language</h4>
+                                <p>Analyses of historic urban anchors—Ostia Antica, Sint-Bavokerk, Palace of Versailles, and Alcalá de Henares—demonstrate how human architectural power shifts are reflected in language. Cross-cultural learning (e.g., Italian) and advocacy for the Philippine SOGIE Equality Bill are analyzed as pathways toward social protection and human dignity.</p>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Core Conclusions</h3>
+                                <ul class="bullets-list">
+                                    <li><strong>Intersectional Identity:</strong> Modern human biology, dietary practices, and linguistic traits are directly mapped to ancient domestication systems, global commerce, and evolutionary trade-offs.</li>
+                                    <li><strong>Rights & Traditions:</strong> Modern state legal systems are constantly renegotiating the boundaries of cultural protection versus the codification of fundamental human rights (such as outlawing child marriage and supporting SOGIE legislation).</li>
+                                    <li><strong>Uncharted Deep History:</strong> The Kalinga excavations structurally redefine prehistory, demonstrating that hominins have inhabited the Philippine archipelago for hundreds of thousands of years.</li>
+                                </ul>
+                            </section>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- FOURTH DETAILED RESEARCH RELEASE -->
+                <article class="paper-card scroll-reveal" data-searchable="genealogical sociological analysis olaivar pascua lineage Bohol cagayan zamboanga sirawai wealth martial law angelo tito olaivar">
+                    <div class="paper-header">
+                        <div>
+                            <span class="badge-academic">Sociological Study</span>
+                            <h2 class="paper-title">A Genealogical & Sociological Analysis of the Olaivar-Pascua Lineage</h2>
+                            <div class="paper-meta">
+                                <span class="meta-author">By Val John Bryan P. Olaivar</span>
+                                <div class="dot-divider"></div>
+                                <span>Published: December 2025</span>
+                                <div class="dot-divider"></div>
+                                <span>UP Diliman Extension (Pampanga)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="paper-actions">
+                            <button class="btn-action btn-read-more">
+                                <span>Read More</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                            <button class="btn-action btn-download" onclick="downloadPaper(4)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                Download Paper
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="paper-brief">
+                        <h4>Central Research Question</h4>
+                        <p>"How do ancestral migration, generational wealth, and regional conflicts shape family identity and survival across centuries of Philippine history?"</p>
+                    </div>
+
+                    <div class="paper-full-body">
+                        <div class="full-body-content">
+                            <section class="section-block">
+                                <h3>Overview</h3>
+                                <p>This genealogical and sociological study traces the migrations, land-holding domains, and historical impacts of the Olaivar and Pascua families. It explores how regional conflicts, military service, and political transitions shape the collective survival of a family across generations.</p>
+                                <p style="font-style: italic; color: var(--secondary); font-size: 0.95rem;">Faculty Evaluator: Prof. Rhyan Melendres</p>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Key Themes & Summary of Sections</h3>
+                                
+                                <h4>1. Dual Geographic Roots and Historical Migrations</h4>
+                                <p><strong>The Olaivar Lineage (Visayas to Mindanao):</strong> Originating in Bohol, the Olaivar family migrated to Zamboanga del Norte and across Mindanao. This entrepreneurial drive during the Spanish colonial era laid the foundation for trade and agricultural influence.</p>
+                                <p><strong>The Pascua Lineage (Northern Luzon):</strong> Rooted in Tuao, Cagayan, the Pascua family established deep ancestral ties in Isabela, Nueva Vizcaya, and the Ilocos region, significantly influencing regional agriculture and local governance.</p>
+                                <p><strong>Cultural Synthesis:</strong> The convergence of these two lines blends Visayan maritime resilience and enterprise with Northern Luzon's values of resourcefulness and tight-knit family governance.</p>
+
+                                <h4>2. Ancestral Homelands and Generational Wealth</h4>
+                                <p><strong>Tuao, Cagayan (Pascua Estate):</strong> This estate served as a socio-political anchor for the Pascua family through local administration, land ownership, and agricultural enterprises dating back to the late Spanish period.</p>
+                                <p><strong>Sirawai, Zamboanga del Norte (Olaivar Domain):</strong> The central homeland of the Olaivars, marked by a historic Spanish-era purchase where a patriarch acquired two mountains and surrounding lands. This massive estate fueled agricultural development and regional prominence.</p>
+
+                                <h4>3. Historical Impact, Crises, and Lost Archives</h4>
+                                <p><strong>Mindanao Conflict:</strong> Armed encounters involving the MNLF and MILF in Zamboanga del Norte directly led to the destruction of ancestral homes, pre-war land titles, and historical family archives, making oral histories crucial to rebuilding family narratives.</p>
+                                <p><strong>Martial Law (1972–1981):</strong> Olaivar leaders took active roles in local defense, organizing civilian support structures to protect their rural communities from localized insurgent threats.</p>
+                                <p><strong>The 2015 Assassination of Angelo "Tito" Olaivar:</strong> A major turning point in modern family history. Linked to political and business conflicts over land, this tragedy highlighted the immense physical and political risks of regional leadership in Mindanao.</p>
+
+                                <h4>4. Service, Public Leadership, and Institutional Roles</h4>
+                                <p>The family has a long history of public service, with members holding elective municipal offices and ranking as high as Brigadier General in the Armed Forces of the Philippines. Beyond official roles, clan elders often served as community advisors and mediators.</p>
+
+                                <h4>5. Multilingualism, Faith, and Cultural Practices</h4>
+                                <p>The family's geographical migration is reflected in their multilingualism (speaking Bisaya, Tagalog, Spanish, Hiligaynon, Ilocano, Kapampangan, and English). Deeply anchored in Roman Catholicism, collective events serve as major tools for family unity. An endearing modern family tradition is the preparing of baked spaghetti—representing home and connection during reunions.</p>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Core Conclusions</h3>
+                                <ul class="bullets-list">
+                                    <li><strong>Land as Power and Vulnerability:</strong> While large land acquisitions (such as the mountains in Sirawai) anchored economic power, they also exposed the family to decades of socio-political conflict.</li>
+                                    <li><strong>Resilience Through Loss:</strong> Despite displacement and the loss of physical archives, the family maintained tight structural unity and communication.</li>
+                                    <li><strong>The Modern Kinship Mandate:</strong> The current generation carries the responsibility of transforming this complex heritage into public service, ethical leadership, and historical preservation.</li>
+                                </ul>
+                            </section>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- FIFTH DETAILED RESEARCH RELEASE -->
+                <article class="paper-card scroll-reveal" data-searchable="critical analysis clark museum exhibition mabalacat pampanga aeta military base freeport mount pinatubo eruption">
+                    <div class="paper-header">
+                        <div>
+                            <span class="badge-academic">Exhibition Review</span>
+                            <h2 class="paper-title">A Critical Analysis of the Clark Museum Exhibition</h2>
+                            <div class="paper-meta">
+                                <span class="meta-author">By Val John Bryan P. Olaivar</span>
+                                <div class="dot-divider"></div>
+                                <span>Published: December 2025</span>
+                                <div class="dot-divider"></div>
+                                <span>UP Diliman Extension (Pampanga)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="paper-actions">
+                            <button class="btn-action btn-read-more">
+                                <span>Read More</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                            <button class="btn-action btn-download" onclick="downloadPaper(5)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                Download Paper
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="paper-brief">
+                        <h4>Central Research Question</h4>
+                        <p>"How does a space transition from an ancestral indigenous homeland to an American military stronghold, and ultimately to a thriving economic freeport?"</p>
+                    </div>
+
+                    <div class="paper-full-body">
+                        <div class="full-body-content">
+                            <section class="section-block">
+                                <h3>Overview</h3>
+                                <p>This paper reviews the Clark Museum Exhibition in Mabalacat, Pampanga, examining the historical, military, and economic forces that transformed the ancestral lands of the indigenous Aeta people into a strategic global hub.</p>
+                                <p style="font-style: italic; color: var(--secondary); font-size: 0.95rem;">Faculty Evaluator: Prof. Rhyan Melendres</p>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Key Themes & Exhibition Breakdown</h3>
+                                
+                                <h4>1. Strategic Relevance and Academic Motivation</h4>
+                                <p>For students at the UP Diliman Extension Program in Pampanga (located directly within the Clark Freeport Zone), studying this museum provides vital local context on the environmental, geopolitical, and economic forces shaping their immediate academic environment.</p>
+
+                                <h4>2. Historical Arc: From Base to Freeport</h4>
+                                <p><strong>Pre-Colonial Base:</strong> Early displays exhibit traditional Aeta material culture and land stewardship, juxtaposed with the agricultural changes under Spanish colonial administration.</p>
+                                <p><strong>American Base and WWII:</strong> Documents the rise of Clark Air Base under the U.S. Air Force—historically one of the largest overseas American military installations—and the hardships endured during the WWII Japanese occupation.</p>
+                                <p><strong>The 1991 Mount Pinatubo Eruption & Rebirth:</strong> The volcanic eruption forced the closure of U.S. base operations. The exhibition shows how the ashfall-covered region was reclaimed and redeveloped by the Clark Development Corporation (CDC) into an international logistics hub, aviation hub, and special economic zone.</p>
+
+                                <h4>3. Central Thesis & Exhibition Highlights</h4>
+                                <p>The museum highlights Clark as a layered environment where natural disasters, geopolitical decisions, and indigenous presence collide. Key exhibits include a 4D theater simulating the Pinatubo eruption, as well as showcases of traditional Aeta craftwork, which help reframe Clark as a symbol of regional Kapampangan resilience.</p>
+
+                                <h4>4. Critical Interpretation & Curatorial Gaps</h4>
+                                <p>While celebrating military heritage and rapid modernization, the exhibition leaves certain socio-anthropological questions open, such as the contemporary struggle for Aeta ancestral land rights and the socio-economic impacts of economic expansion on indigenous communities.</p>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Core Conclusions</h3>
+                                <ul class="bullets-list">
+                                    <li><strong>Adaptive Spaces:</strong> Clark stands as a prime example of urban and regional adaptability, transitioning across eras of indigenous agriculture, international militarism, and modern commerce.</li>
+                                    <li><strong>Local Contextual Value:</strong> For UP Pampanga students, the museum acts as an educational anchor connecting global socio-political concepts directly to their physical campus grounds.</li>
+                                    <li><strong>Inclusivity Expansion:</strong> The museum's educational impact could be enhanced by including contemporary Aeta oral histories and addressing the ongoing dialogue surrounding ancestral land rights.</li>
+                                </ul>
+                            </section>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- SIXTH DETAILED RESEARCH RELEASE -->
+                <article class="paper-card scroll-reveal" data-searchable="philosophical analysis telos teleology classical christian ethics Aristotle Cicero Aquinas Farmtri beatific vision">
+                    <div class="paper-header">
+                        <div>
+                            <span class="badge-academic">Philosophical Study</span>
+                            <h2 class="paper-title">A Philosophical Analysis of Telos, Teleology, and Classical-Christian Ethics</h2>
+                            <div class="paper-meta">
+                                <span class="meta-author">By Val John Bryan P. Olaivar</span>
+                                <div class="dot-divider"></div>
+                                <span>Published: December 2025</span>
+                                <div class="dot-divider"></div>
+                                <span>Academic Presentation Draft</span>
+                            </div>
+                        </div>
+                        
+                        <div class="paper-actions">
+                            <button class="btn-action btn-read-more">
+                                <span>Read More</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                            <button class="btn-action btn-download" onclick="downloadPaper(6)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                Download Paper
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="paper-brief">
+                        <h4>Central Research Question</h4>
+                        <p>"How do classical and medieval thinkers define the ultimate purpose of existence, and how does human reason align with divine fulfillment?"</p>
+                    </div>
+
+                    <div class="paper-full-body">
+                        <div class="full-body-content">
+                            <section class="section-block">
+                                <h3>Overview</h3>
+                                <p>This philosophical work explores the evolution of the concept of *telos* (ultimate purpose) from classical Greek thought to medieval Christian Scholasticism. It analyzes how Aristotle, Cicero, and Thomas Aquinas conceptualize the ultimate goals of human existence, moral reason, and the soul's journey toward cosmic order.</p>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Key Themes & Summary of Sections</h3>
+                                
+                                <h4>1. Presentation Feedback & Farmtri Assessment</h4>
+                                <p>The study evaluates project design logic through an assessment of *Farmtri*, an agricultural logistics model. This analysis illustrates how practical applications can align with teleological concepts of service and community contribution.</p>
+
+                                <h4>2. The Concept of Telos: Manufactured vs. Natural Entities</h4>
+                                <p>Aristotle defines *telos* as an "end," goal, or final state—the inherent activity or purpose an entity must perform to fulfill its nature. The paper contrasts artificial artifacts (possessing an external purpose, like an axe made to cut) with natural matter (possessing intrinsic motion, like a stone moving downward due to gravity).</p>
+
+                                <h4>3. Comparative Teleology: Aristotle, Cicero, and Aquinas</h4>
+                                <p>This comparative study highlights three key intellectual traditions:</p>
+                                <ul class="bullets-list">
+                                    <li><strong>Aristotle (Classical Greek):</strong> Grounds human fulfillment in *eudaimonia* (human flourishing) achieved through rational virtue and moral action within earthly life.</li>
+                                    <li><strong>Cicero (Stoic/Roman):</strong> Identifies *telos* in alignment with natural law, civic duties, and the pursuit of justice for the common good.</li>
+                                    <li><strong>Thomas Aquinas (Scholastic):</strong> Elevates the ultimate *telos* beyond earthly existence to union with God (the Beatific Vision), harmonizing human reason with divine grace.</li>
+                                </ul>
+
+                                <h4>4. The Intellectual Journey of St. Thomas Aquinas</h4>
+                                <p>Aquinas synthesized Aristotelian logic with Christian theology, establishing a durable rational framework for the Church. By utilizing Aristotelian empirical logic, Aquinas argued that the visible design of the universe points directly to a purposeful Creator, and championed natural law as a stable model reflecting God's divine order.</p>
+
+                                <h4>5. Ultimate Fulfillment: Earthly Preparation vs. Eternal Union</h4>
+                                <p>In Aquinas's framework, while earthly life is a valuable preparation ground for developing virtue, ultimate fulfillment is only realized after death in the Beatific Vision, which requires both intellectual preparation and divine grace.</p>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Key Discussion & Reporter Questions</h3>
+                                <p>To encourage philosophical engagement, the study proposes several questions:</p>
+                                <ul class="bullets-list">
+                                    <li><strong>Comparative Teleology:</strong> How do Aristotle, Cicero, and Aquinas differ in their explanations of how a person achieves true happiness or fulfillment?</li>
+                                    <li><strong>Personal Reflection:</strong> Based on these philosophies, what guides your actions, gives you meaning, and helps you move toward your own sense of fulfillment?</li>
+                                    <li><strong>Applied Theology:</strong> If our ultimate purpose is divine union, how should this belief influence daily decision-making?</li>
+                                </ul>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Core Conclusions</h3>
+                                <ul class="bullets-list">
+                                    <li><strong>Evolution of Purpose:</strong> Human purpose transitioned from classical earthly ethics to eternal, divine destinations in Scholastic philosophy.</li>
+                                    <li><strong>Faith and Reason:</strong> Aquinas successfully demonstrated that empirical observation and spiritual faith can work together as complementary pathways to understanding order in the universe.</li>
+                                </ul>
+                            </section>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- SEVENTH DETAILED RESEARCH RELEASE -->
+                <article class="paper-card scroll-reveal" data-searchable="philippine spring water resources inc operational excellence information systems nature's spring pswri supply chain erp scm crm val john bryan olaivar">
+                    <div class="paper-header">
+                        <div>
+                            <span class="badge-academic">Information Systems Case Study</span>
+                            <h2 class="paper-title">How Philippine Spring Water Resources Inc. Drives Operational Excellence Through Information Systems</h2>
+                            <div class="paper-meta">
+                                <span class="meta-author">By Val John Bryan P. Olaivar</span>
+                                <div class="dot-divider"></div>
+                                <span>Published: May 2025</span>
+                                <div class="dot-divider"></div>
+                                <span>BM 126 | UP Diliman Extension Program (EPPO)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="paper-actions">
+                            <button class="btn-action btn-read-more">
+                                <span>Read More</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                            <button class="btn-action btn-download" onclick="downloadPaper(7)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                Download Paper
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="paper-brief">
+                        <h4>Central Research Question</h4>
+                        <p>"How does a leading beverage manufacturer transition from manual processes to a tech-driven supply chain capable of serving millions across the archipelago?"</p>
+                    </div>
+
+                    <div class="paper-full-body">
+                        <div class="full-body-content">
+                            <section class="section-block">
+                                <h3>Industry Context and Business Motivation</h3>
+                                <p><strong>Rapid Market Expansion:</strong> Driven by urbanization, health awareness, and demand for convenient clean water, the Philippine bottled water market expanded steadily (growing 6.7% annually from 2018 to 2022 and reaching an estimated ₱55.8 billion market value).</p>
+                                <p><strong>Operational Friction:</strong> As the maker of Nature's Spring, Philippine Spring Water Resources Inc. (PSWRI) faced growing operational complexity across multiple production facilities and distribution networks. Traditional spreadsheet-based inventory tracking and manual production logging caused frequent delays, stockouts, and high error rates.</p>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>The Integrated IS Architecture</h3>
+                                <p>To eliminate bottlenecks, PSWRI deployed an Enterprise Resource Planning (ERP) platform enhanced with Supply Chain Management (SCM) and Customer Relationship Management (CRM) modules:</p>
+                                <ul class="bullets-list">
+                                    <li><strong>Supply Chain Management (SCM):</strong> Enables real-time route optimization, fleet tracking, and automated supplier reordering.</li>
+                                    <li><strong>Customer Relationship Management (CRM):</strong> Provides sales teams with instant order updates and personalized customer tracking.</li>
+                                    <li><strong>Centralized Database:</strong> Connects production, inventory, logistics, finance, and compliance into a single source of truth.</li>
+                                </ul>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Operational Transformation (Before vs. After)</h3>
+                                <div class="table-responsive">
+                                    <table class="academic-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Operational Area</th>
+                                                <th>Legacy / Manual State</th>
+                                                <th>Integrated IS Implementation</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Production Monitoring</strong></td>
+                                                <td>Manual logging; frequent delays and human error.</td>
+                                                <td>Real-time tracking, automated alerts, and strict QC protocols.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Inventory Management</strong></td>
+                                                <td>Spreadsheet-based; prone to stockouts.</td>
+                                                <td>Centralized database; automated reordering and demand forecasting.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Logistics & Distribution</strong></td>
+                                                <td>Delayed phone/email coordination.</td>
+                                                <td>Dynamic route optimization and real-time fleet tracking.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Customer Service</strong></td>
+                                                <td>Slow inquiry response; limited visibility.</td>
+                                                <td>Instant order status updates and CRM integration.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Compliance & Reporting</strong></td>
+                                                <td>Time-consuming manual audits.</td>
+                                                <td>Automated report generation and regulatory alignment.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Core Business Metrics & Impact</h3>
+                                <p>The transition to an integrated IS platform delivered measurable operational improvements within a single year:</p>
+                                <ul class="bullets-list">
+                                    <li><strong>Production & Downtime:</strong> Achieved a 15% reduction in production downtime and a 12% increase in order fulfillment rates.</li>
+                                    <li><strong>Inventory Accuracy:</strong> Pushed inventory accuracy above 90% while cutting stockout incidents by 35%.</li>
+                                    <li><strong>Logistics & Cost Savings:</strong> Reduced average delivery time by 20% and lowered overall transportation costs by 15%.</li>
+                                    <li><strong>Customer Engagement:</strong> Improved customer engagement metrics by 18% through targeted CRM analytics.</li>
+                                </ul>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Implementation Challenges & Human Factors</h3>
+                                <p><strong>Change Management:</strong> Transitioning required addressing employee fear and resistance to new software. PSWRI deployed internal "change champions" to support colleagues and conduct department-specific workshops.</p>
+                                <p><strong>Technical Integration:</strong> Connecting modern ERP modules with legacy systems required extensive external IT consulting, hardware upgrades, and structured pilot testing before full rollout.</p>
+                                <p><strong>Ongoing Risks:</strong> The company continues to navigate operational risks related to internet stability, system downtime, and the need for regular cybersecurity audits.</p>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Strategic Recommendations & Conclusions</h3>
+                                <p><strong>Adopt Cloud Scalability:</strong> Transition core modules to cloud-based systems with automated backups to ensure continuous uptime and business continuity.</p>
+                                <p><strong>Strengthen Cybersecurity:</strong> Conduct regular third-party security audits and continuous employee cybersecurity awareness training.</p>
+                                <p><strong>Expand Cross-Departmental Integration:</strong> Deeper integration across non-production units (such as HR and corporate finance) will optimize enterprise-wide alignment and operational resilience.</p>
+                                <p><strong>Core Conclusion:</strong> Digital transformation through ERP, SCM, and CRM platforms is essential for scaling manufacturing and supply chain operations in fast-growing emerging markets. Successful technology adoption depends as much on change management, comprehensive training, and user support as it does on software capabilities.</p>
+                            </section>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- EIGHTH DETAILED RESEARCH RELEASE -->
+                <article class="paper-card scroll-reveal" data-searchable="it leadership systems engineering crisis resilience sap enterprise software erp integration val john bryan olaivar">
+                    <div class="paper-header">
+                        <div>
+                            <span class="badge-academic">Academic Reflection & Industry Analysis</span>
+                            <h2 class="paper-title">Insights on IT Leadership, Systems Engineering, and Crisis Resilience</h2>
+                            <div class="paper-meta">
+                                <span class="meta-author">By Val John Bryan P. Olaivar</span>
+                                <div class="dot-divider"></div>
+                                <span>Published: May 2025</span>
+                                <div class="dot-divider"></div>
+                                <span>Global Enterprise Systems Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="paper-actions">
+                            <button class="btn-action btn-read-more">
+                                <span>Read More</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                            <button class="btn-action btn-download" onclick="downloadPaper(8)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                Download Paper
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="paper-brief">
+                        <h4>Central Thesis</h4>
+                        <p>"In a digitally driven global economy, enterprise software is no longer a support function—it is the strategic lifeblood of organizational survival and growth."</p>
+                    </div>
+
+                    <div class="paper-full-body">
+                        <div class="full-body-content">
+                            <section class="section-block">
+                                <h3>Industry Perspectives: Lessons from Tech Leaders</h3>
+                                <p><strong>Engineering Excellence & Scalability (Mr. Jon Guanzon):</strong> Drawing from his extensive experience at SAP America and SAP Asia Pacific, Mr. Guanzon highlights how Enterprise Resource Planning (ERP) systems function as a digital backbone. By integrating finance, HR, and procurement, well-architected global systems ensure operational continuity across geographic borders.</p>
+                                <p><strong>IT Resilience & Crisis Agility (Mr. Jeffrey Yap Balanag):</strong> Highlighting his crisis management during the 2011 earthquake supporting major financial institutions like BNP-Paribas, Mr. Balanag demonstrates that modern IT leaders must combine technical mastery with adaptiveness. Additionally, his role in founding the Philippine AutoCAD Users Group emphasizes the power of community-driven innovation.</p>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Strategic Advantages of Enterprise Software</h3>
+                                <p>The synthesis of industry insights underscores how integrated software platforms transform business operations:</p>
+                                <div class="table-responsive">
+                                    <table class="academic-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Enterprise System</th>
+                                                <th>Key Platforms</th>
+                                                <th>Core Operational Value</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Enterprise Resource Planning (ERP)</strong></td>
+                                                <td>SAP, Oracle</td>
+                                                <td>Standardizes processes, integrates cross-functional data, and provides an organizational digital backbone.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Customer Relationship Management (CRM)</strong></td>
+                                                <td>Salesforce, HubSpot</td>
+                                                <td>Automates customer touchpoints, tracks sales pipelines, and enhances customer engagement.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Supply Chain Management (SCM)</strong></td>
+                                                <td>SAP, Oracle</td>
+                                                <td>Streamlines logistics, improves procurement accuracy, and mitigates supply chain disruptions.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Human Resource Management (HRM)</strong></td>
+                                                <td>Enterprise HR Modules</td>
+                                                <td>Automates administrative tasks, streamlines workforce management, and improves reporting.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Core Benefits of System Integration</h3>
+                                <ul class="bullets-list">
+                                    <li><strong>Task Automation:</strong> Eliminates repetitive manual inputs, reducing human error and freeing employees for high-value strategic tasks.</li>
+                                    <li><strong>Real-Time Visibility:</strong> Delivers live data dashboards that enable faster, evidence-based decision-making during normal operations and crises alike.</li>
+                                    <li><strong>Cross-Departmental Collaboration:</strong> Standardizes workflows across logistics, finance, and human resources, breaking down operational silos.</li>
+                                </ul>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Major Conclusions</h3>
+                                <p><strong>Applied Innovation over Novelty:</strong> True technological innovation is not merely about adopting new tools, but about strategically applying existing technologies to improve data accuracy, automation, and organizational agility.</p>
+                                <p><strong>Standardization Meets Adaptability:</strong> Global systems must balance standardized enterprise architectures (as championed by Guanzon) with real-world agility and crisis response (as demonstrated by Balanag).</p>
+                                <p><strong>Elevating Industries:</strong> When deployed strategically, integrated enterprise software elevates whole industries by building resilience, driving efficiency, and maintaining stability during global disruptions.</p>
+                            </section>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- NINTH DETAILED RESEARCH RELEASE -->
+                <article class="paper-card scroll-reveal" data-searchable="ethical dilemma recruiter social media screening hiring verification privacy linkedin facebook instagram bias val john bryan olaivar">
+                    <div class="paper-header">
+                        <div>
+                            <span class="badge-academic">Position Paper & Ethics Analysis</span>
+                            <h2 class="paper-title">The Ethical Dilemma of Recruiter Social Media Screening</h2>
+                            <div class="paper-meta">
+                                <span class="meta-author">By Val John Bryan P. Olaivar</span>
+                                <div class="dot-divider"></div>
+                                <span>Published: May 2025</span>
+                                <div class="dot-divider"></div>
+                                <span>Ethical Studies in Talent Acquisition</span>
+                            </div>
+                        </div>
+                        
+                        <div class="paper-actions">
+                            <button class="btn-action btn-read-more">
+                                <span>Read More</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                            <button class="btn-action btn-download" onclick="downloadPaper(9)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                Download Paper
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="paper-brief">
+                        <h4>Central Ethical Tension</h4>
+                        <p>"Where does reasonable background verification end and the invasion of personal privacy begin in today’s hyper-connected job market?"</p>
+                    </div>
+
+                    <div class="paper-full-body">
+                        <div class="full-body-content">
+                            <section class="section-block">
+                                <h3>The Core Ethical Tension</h3>
+                                <p>As social media platforms—ranging from professional networks like LinkedIn to personal spaces like Facebook, Instagram, and Twitter—become woven into daily life, recruiters increasingly turn to online profiles to evaluate prospective talent. This practice creates a sharp ethical divide:</p>
+                                
+                                <div class="sub-grid">
+                                    <div class="sub-card">
+                                        <h4>The Case Against</h4>
+                                        <p>Screening personal social media risks exposing non-job-related information, opening the door to unconscious bias, stereotyping, and discriminatory hiring practices based on religion, gender expression, or private lifestyle choices.</p>
+                                    </div>
+                                    <div class="sub-card">
+                                        <h4>The Case For</h4>
+                                        <p>Public profiles offer real-world character insights and serve as a practical mechanism to cross-reference, verify the authenticity of an applicant's resume claims, and protect corporate brand integrity.</p>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Argument Analysis: Ethical Justification & Benefits</h3>
+                                <p>When conducted transparently, social media checks present distinct advantages for human resource divisions:</p>
+                                <div class="table-responsive">
+                                    <table class="academic-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Strategic Benefit</th>
+                                                <th>Description & Operational Value</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Comprehensive Character Insight</strong></td>
+                                                <td>Goes beyond traditional resumes and interviews to showcase evidence of soft skills, such as leadership, communication, creativity, and community involvement.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Information Verification</strong></td>
+                                                <td>Serves as a cross-referencing tool to validate employment history, background claims, and qualifications, reducing misrepresentation.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Mitigating Hiring Mistakes</strong></td>
+                                                <td>Helps recruiters evaluate cultural fit and behavioral alignment before making costly long-term hiring commitments.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Navigating the Privacy Boundary</h3>
+                                <p><strong>Blurred Lines:</strong> The paper acknowledges that platforms serve different purposes—LinkedIn is designed for professional networking, whereas platforms like Facebook and Instagram are traditionally reserved for personal connections. Consequently, recruiters risk stumbling upon deeply personal details unrelated to job performance.</p>
+                                <p><strong>Ethical Guardrails & Consent:</strong> To respect applicant rights and maintain integrity, the author advocates for establishing clear ethical standards. Obtaining candidate consent during or after the evaluation process ensures transparency, protects privacy, and prevents unfair, biased screening.</p>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Core Conclusions</h3>
+                                <ul class="bullets-list">
+                                    <li><strong>Verification Over Intrusion:</strong> The ethical objective of social media screening should be upholding hiring integrity and confirming qualifications, not intruding on personal lives.</li>
+                                    <li><strong>Standardized Standards:</strong> Organizations must establish objective, unbiased evaluation criteria that focus strictly on job-relevant skills and verified credentials.</li>
+                                    <li><strong>Transparency Is Key:</strong> Respecting privacy and securing explicit applicant consent are essential steps toward balancing recruiter diligence with candidate trust.</li>
+                                </ul>
+                            </section>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TENTH DETAILED RESEARCH RELEASE -->
+                <article class="paper-card scroll-reveal" data-searchable="comparative analysis innovative employee benefits global local enterprises Shell Accenture Netflix corporate compensation case study val bryan olaivar">
+                    <div class="paper-header">
+                        <div>
+                            <span class="badge-academic">BM 153 Academic Report</span>
+                            <h2 class="paper-title">A Comparative Analysis of Innovative Employee Benefits in Global and Local Enterprises</h2>
+                            <div class="paper-meta">
+                                <span class="meta-author">By Val Bryan Olaivar</span>
+                                <div class="dot-divider"></div>
+                                <span>Published: October 22, 2024</span>
+                                <div class="dot-divider"></div>
+                                <span>Work-From-West / Corporate HR Case Study</span>
+                            </div>
+                        </div>
+                        
+                        <div class="paper-actions">
+                            <button class="btn-action btn-read-more">
+                                <span>Read More</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                            <button class="btn-action btn-download" onclick="downloadPaper(10)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                Download Paper
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="paper-brief">
+                        <h4>Central Thesis</h4>
+                        <p>"How are leading companies leveraging unique monetary allowances, wellness perks, and radical leave policies to attract and retain elite talent?"</p>
+                    </div>
+
+                    <div class="paper-full-body">
+                        <div class="full-body-content">
+                            <section class="section-block">
+                                <h3>Diverse Approaches to Compensation & Welfare</h3>
+                                <p>Modern talent acquisition extends far beyond basic salary. Corporations design benefits packages to address financial security, physical health, daily lifestyle needs, and work-life balance. The report examines four distinct corporate frameworks:</p>
+                                <ul class="bullets-list">
+                                    <li><strong>Shell Philippines:</strong> Focuses heavily on direct cash allowances, substantial performance multipliers, and workspace ergonomics.</li>
+                                    <li><strong>Multinational Corporation (MNC Grade 30+):</strong> Provides executive-level lifestyle, transportation, and family health security paired with performance-aligned stock equity.</li>
+                                    <li><strong>Netflix, Inc.:</strong> Pioneered a radical, trust-based model built on non-linear, unlimited time off and extended parental leave.</li>
+                                    <li><strong>Accenture:</strong> Employs a ladderized BPO/IT model with strong health coverage limits, work-from-home setup stipends, and corporate partner discounts.</li>
+                                </ul>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Corporate Benefit Packages at a Glance</h3>
+                                <div class="table-responsive">
+                                    <table class="academic-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Company</th>
+                                                <th>Key Financial Boosters & Bonuses</th>
+                                                <th>Healthcare & Wellness Benefits</th>
+                                                <th>Work-Life Balance & Leave Policies</th>
+                                                <th>Unique Standout Perks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Shell Philippines</strong></td>
+                                                <td>13th + 14th-month pay; up to 3x base pay performance bonus; ₱5,000 Christmas & ₱15,000 Nov. bonus; 8% gross annual company bonus.</td>
+                                                <td>HMO coverage; ₱20,000 annual health allowance; ₱5,000 Christmas wellness incentive.</td>
+                                                <td>17 Vacation Days; 15 Sick Days (cashable if unused); 5 Emergency Leaves.</td>
+                                                <td>₱8,300/mo food & transpo allowance; $800 ergonomic workspace allowance (renewed every 3 years).</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>MNC (Salary Grade 30+)</strong></td>
+                                                <td>13th-month pay; 5%–10% annual base raise; 15%–20% performance bonus; ₱100,000/yr stock rewards.</td>
+                                                <td>₱500,000 HMO per illness/yr (upgradable to ₱1M with stop-loss); ₱10,000 exercise & ₱10,000 medicine allowance/yr.</td>
+                                                <td>15 Vacation Leaves; 15 Sick Leaves; Work-from-Home (WFH) options.</td>
+                                                <td>₱20,000/mo car allowance + ₱10,000 gas allowance; ₱2,500 meal, ₱1,000 grocery, & ₱2,000 rice/mo; 60x monthly salary death benefit.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Netflix, Inc.</strong></td>
+                                                <td>Competitive market-driven compensation.</td>
+                                                <td>Comprehensive employee well-being prioritization.</td>
+                                                <td>Unlimited "Time Away" policy; up to 1 year of paid parental leave for new parents.</td>
+                                                <td>Trust-based culture that eliminates accrued vacation tracking to reduce burnout and empower autonomy.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Accenture</strong></td>
+                                                <td>Ladderized salary scale; 13th-month pay; ₱5,000 Christmas bonus; annual performance bonus; car loan eligibility at higher grades.</td>
+                                                <td>Maxicare HMO with ₱400,000 limit; free prescription medicine grants; dental and vision coverage.</td>
+                                                <td>15 Vacation Leaves; 10 Sick Leaves.</td>
+                                                <td>₱12,000 WFH setup allowance; up to 18%/hr night differential; 15% discount on company stock; partner discounts.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Strategic Takeaways & HR Insights</h3>
+                                <p><strong>Monetary vs. Cultural Retention:</strong> While companies like Shell and high-grade MNCs rely on structured monetary allowances (car, gas, rice, ergonomics) to secure employee loyalty, companies like Netflix differentiate themselves through corporate culture, autonomy, and trust.</p>
+                                <p><strong>Post-Pandemic Work Models:</strong> Hybrid and remote setups are directly supported by companies through tangible equipment stipends (e.g., Accenture's ₱12,000 WFH allowance or Shell's $800 ergonomic budget).</p>
+                                <p><strong>Preventing Burnout:</strong> Providing convertible leaves (Shell) or unlimited/flexible parental leaves (Netflix) reflects a growing realization that preventing employee exhaustion is essential to sustaining long-term productivity and enterprise stability.</p>
+                            </section>
+
+                            <section class="section-block">
+                                <h3>Core Conclusions</h3>
+                                <ul class="bullets-list">
+                                    <li><strong>Holistic Employee Support:</strong> Top-tier benefits packages address the complete life of an employee—covering basic daily expenses, long-term health protection, physical workspace setup, and family care.</li>
+                                    <li><strong>Alignment with Company Strategy:</strong> Compensation models mirror company operations—IT/BPO firms emphasize night shifts and remote infrastructure, energy and MNC firms emphasize financial stability and allowances, and creative streaming giants emphasize speed, autonomy, and flexibility.</li>
+                                </ul>
+                            </section>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="brand-logo">
+                        <span class="brand-name">JohnBryan.</span>
+                    </a>
+                    <p>A multi-disciplinary laboratory documenting real-world experiences, research, opinions, and visual journals. Cultivating perspectives for critical thinkers worldwide.</p>
+                </div>
+
+                <div class="footer-social-wrapper">
+                    <h4>Follow Us</h4>
+                    <div class="social-row">
+                        <!-- Facebook -->
+                        <a href="https://facebook.com/valolaivar.14" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/valleryyyyw?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <!-- X -->
+                        <a href="https://x.com/valleryyyyw" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="X">
+                            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/in/val-john-bryan-olaivar-498048330/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                        <!-- Email -->
+                        <a href="mailto:valjohnbryanolaivar@gmail.com" class="social-circle" aria-label="Email">
+                            <svg viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.036l-9.518 7.713-9.518-7.713zm5.694 6.788l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.201-1.059l4.623-3.746v9.458l-4.623-5.712z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 JohnBryan. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="index.html#privacy">Privacy Policy</a>
+                    <a href="index.html#terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        /* --- MOBILE NAVIGATION TOGGLE --- */
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('open');
+            navMenu.classList.toggle('open');
+        });
+
+        // Close menu when clicking a link on mobile
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.classList.remove('open');
+                navMenu.classList.remove('open');
+            });
+        });
+
+        /* --- STICKY NAV BACKGROUND --- */
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        /* --- INTERACTIVE READ MORE ACCORDION CONTROLLERS --- */
+        document.querySelectorAll('.btn-read-more').forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.closest('.paper-card');
+                const expandedContent = card.querySelector('.paper-full-body');
+                const titleElement = card.querySelector('.paper-title');
+                const svgIcon = this.querySelector('svg');
+                const labelSpan = this.querySelector('span');
+                const isExpanded = expandedContent.classList.contains('expanded');
+
+                if (isExpanded) {
+                    expandedContent.classList.remove('expanded');
+                    expandedContent.style.maxHeight = null;
+                    labelSpan.innerText = 'Read More';
+                    svgIcon.style.transform = 'rotate(0deg)';
+                    titleElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    expandedContent.classList.add('expanded');
+                    expandedContent.style.maxHeight = expandedContent.scrollHeight + "px";
+                    labelSpan.innerText = 'Collapse Paper';
+                    svgIcon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        /* --- STYLED SEARCH FILTERING --- */
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const paperCards = document.querySelectorAll('.paper-card');
+        const noResultsBlock = document.getElementById('noResultsBlock');
+
+        function filterArticles() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            let matchesFound = 0;
+
+            paperCards.forEach(card => {
+                const searchKeys = card.getAttribute('data-searchable').toLowerCase();
+                if (searchKeys.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    matchesFound++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (matchesFound === 0) {
+                noResultsBlock.style.display = 'block';
+            } else {
+                noResultsBlock.style.display = 'none';
+            }
+        }
+
+        searchBtn.addEventListener('click', filterArticles);
+        searchInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                filterArticles();
+            }
+        });
+
+        /* --- CLIENT SIDE DYNAMIC DOWNLOAD FUNCTION --- */
+        function downloadPaper(id) {
+            let filename = "";
+            let content = "";
+
+            if (id === 1) {
+                filename = "Boop to the Future_ The Modernization of the King of the Road as a Modern Public Transportation in Bulacan.pdf";
+                content = `[Page 1]
+Boop to the Future: The Modernization of the King of the Road as a Modern Public Transportation in Bulacan
+By
+Olaivar, Val John Bryan P.
+May 2022
+
+[Page 2]
+ABSTRACT
+The traditional jeepney is a cultural icon and a primary mode of public transportation in the Philippines. With the government's Public Utility Vehicle Modernization Program (PUVMP), electric jeepneys (e-jeepneys) have been introduced to promote environmental sustainability, improve commuter comfort, and enhance operational efficiency. This study examines the experiences and perceptions of Bulakenyo commuters and traditional jeepney drivers regarding the transition from traditional jeepneys to e-jeepneys. Using a qualitative descriptive research design, purposive and voluntary response sampling was applied to gather data through semi-structured interviews across Bulacan.
+
+Findings revealed two dominant perspectives: support for e-jeepneys and opposition to modernization. Supporters emphasized comfort, air-conditioning, larger passenger capacity, modern payment systems, environmental benefits, and economic advantages. Opponents highlighted the cultural and historical value of traditional jeepneys, affordability, availability, and potential livelihood loss for drivers. While cost and accessibility remain challenges, the study concludes that e-jeepneys are generally favored for their eco-friendly design and commuter-centered innovations.
+
+Recommendations include providing financial assistance to drivers, preserving cultural elements in e-jeepney design, implementing gradual transitions, improving infrastructure, and raising public awareness of the benefits of modernization. This study provides insights into the social, economic, and environmental implications of public transportation modernization in Bulacan and serves as a reference for policymakers, local government units, and researchers aiming to achieve sustainable mobility.
+
+[Page 3]
+Keywords:
+Traditional Jeepney, E-Jeepney, Public Transportation Modernization, Bulacan, Commuter Perception, Environmental Sustainability, Urban Mobility, Livelihood Impact
+
+[Page 4]
+CHAPTER I
+THE PROBLEM AND ITS BACKGROUND
+Introduction
+The traditional jeepney has evolved throughout history. As technology continues to improve, innovation accelerates. The Department of Economic and Social Affairs of the United Nations (UN DESA) reported that half of the world's population now lives in urban areas, and this number is projected to increase. Rapid changes are necessary to keep up with growing demand.
+
+Public transportation is one of the fundamentals of economic growth; the lower the investment, the higher the potential waste of resources. According to Numbeo's statistics, the Philippines has the highest traffic index among its ASEAN neighbors. This negative impact reduces productivity, making it essential to take the situation seriously.
+
+Traffic congestion is one of the most significant problems in the Philippines. With Metro Manila's rapid urbanization, nearby provinces are also experiencing severe gridlock. Jeepney modernization is now on a fast track to improve transportation. The e-jeepney is more efficient, convenient, and environmentally friendly. Bulacan is also set to benefit from the new North-South Commuter Railway (NSCR) line.
+
+Reports reveal that Filipino commuters prefer using e-jeepneys because they are quiet, clean, and commuter-friendly. Eco-Business surveyed commuters and drivers, and the results favored e-jeepneys. One of the common goals of sustainable municipalities and cities is to provide proper and efficient transportation for commuters. To achieve this, the government needs to invest in and partner with the private sector to build and modernize the country's transit systems and accelerate development.
+
+---
+Copyright 2026 JohnBryan. All Rights Reserved.`;
+            } else if (id === 2) {
+                filename = "Olaivar_Analysis_Shaping_National_Identity.txt";
+                content = `TITLE: An Analysis of Key Events and Transformations in the Shaping of National Identity
+BY: Val John Bryan P. Olaivar (November 2024)
+SUBMITTED TO: Prof. Roberto E. Reyes | University of the Philippines Diliman Extension in Pampanga
+
+RESEARCH ABSTRACT:
+"How did centuries of pre-colonial traditions, colonial shifts, and revolutionary struggles shape the collective Filipino identity and nation-state?"
+
+OVERVIEW
+This historical analysis explores the pivotal eras that formed the foundation of modern Philippine society, from pre-colonial systems and foreign colonial periods to revolutionary movements and post-war nation-building. The work examines how Filipino identity continuously evolved through cultural adaptation, armed resistance, and diplomatic efforts.
+
+KEY THEMES & SUMMARY OF FINDINGS
+
+1. Cultural and Social Transformations: Pre-Colonial to Colonial Eras
+- Pre-Colonial Foundations: Pre-colonial society was organized into decentralized barangay units led by datus, relying on strong community ties, oral literature, animist beliefs, and early maritime trade with neighboring Asian nations.
+- Islamic Influence: Introduced in the 14th century to Mindanao and Sulu, Islam introduced monotheism, organized legal structures via sultanates, and unique political and cultural traditions.
+- Spanish Colonization: Starting in 1565, Spanish rule centralized government, introduced Catholicism, and instituted the encomienda and hacienda systems, blending Western and indigenous practices into a distinct Filipino identity.
+- Core Values: Enduring cultural values such as bayanihan (community cooperation) and respect for family survived and adapted across these transitions.
+
+2. Revolutionary Movements and the Pursuit of Independence
+- The Katipunan (1896–1898): Founded by Andres Bonifacio, the movement relied on secret networks and grassroots mobilization for armed opposition against Spain. Internal leadership disputes later led to Emilio Aguinaldo assuming leadership.
+- The Malolos Republic (1899–1901): The First Philippine Republic attempted to establish a sovereign, democratic state anchored by the Malolos Constitution. Its progress was cut short by internal divisions and the outbreak of the Philippine-American War.
+- Strategies & Divergence: Bonifacio prioritized grassroots armed resistance, whereas Aguinaldo focused on formal state-building, diplomacy, and centralizing authority.
+
+3. American Colonial Rule & Post-War Nation-Building
+- Impact of American Rule (1898–1946): The United States introduced democratic public institutions, widespread public education, and infrastructure. However, economic policies like free trade created heavy market dependency and agricultural land inequalities.
+- Post-WWII Reconstruction: Following independence in 1946, the young republic faced severe physical destruction, economic fragility, and agrarian unrest (such as the Hukbalahap movement) rooted in colonial landholding systems.
+
+4. Trade, Migration, and Global Connections
+- Maritime Foundations: Early trade routes with China, India, and Southeast Asia brought goods, cultural exchanges, and migration long before European arrival.
+- Global Trade Networks: The Manila-Acapulco Galleon Trade under Spain integrated the Philippines into trans-Pacific commerce, shifting local production toward export cash crops like sugar, tobacco, and hemp.
+
+MAJOR CONCLUSIONS
+- Synthesized Identity: The modern Filipino identity is a dynamic synthesis of indigenous values (such as bayanihan), Islamic traditions, and Spanish and American cultural influences.
+- Historical Continuity: Contemporary struggles for democracy, social justice, and land equity trace their roots directly back to colonial economic structures and revolutionary resistance movements.
+- Resilience & Unity: Understanding the historical interplay between internal leadership dynamics and foreign intervention provides valuable lessons for fostering national unity and inclusive progress.
+
+---
+Copyright 2026 JohnBryan. All Rights Reserved.`;
+            } else if (id === 3) {
+                filename = "Olaivar_Human_Variation_Evolution_Social_Norms.txt";
+                content = `TITLE: A Multidisciplinary Analysis of Human Variation, Evolution, and Social Norms
+BY: Val John Bryan P. Olaivar (December 2025)
+Anthropology 100 | University of the Philippines Diliman Extension Program in Pampanga
+
+SUMMARY OF SECTIONS:
+1. The Nature of Culture: Taboos, Legal Frameworks, and Cross-Cultural Norms
+- Child Marriage: Republic Act 11596 (2021) criminalizes child marriage in the Philippines. Poverty and tradition complicate enforcement in regions like BARMM compared to Kyrgyz ala kachuu customs.
+- Body Modification: Kayan Lawhi neck coils compress the collarbone and ribs, showcasing conflicts with modern concepts of bodily autonomy.
+- Consanguineous Marriage: House Bill No. 4704 ("Anti-Incest Act") compared with societies where nearly 20% of the population favors consanguineous marriages.
+- Cannibalism & Euthanasia: Discussed under Revised Penal Code provisions, exploring the tension between traditional practices and human rights.
+
+2. Biology, Evolution, and Human Variation
+- Ethics of Cloning: Cloning is evaluated as a vulnerability that reduces species variation, drawing a parallel to the Cavendish banana's struggle with Panama disease.
+- Phenotypic Diversity: Localized study of female UP Pampanga students highlights biological variations stemming from polygenic inheritance and Austronesian origins.
+
+3. Primatology: The Genus Saimiri
+- Morphology & Taxonomy: Squirrel monkeys (Saimiri) analyzed by periocular Roman/Gothic patters, chromosome variations, and contributions as biomedical research models.
+
+4. Human Evolution: The Kalinga Archaeological Discovery
+- 709,000-Year-Old Butchery Site: Excavations in Kalinga uncovered butchered rhinoceros remains and 50 stone tools, pushing back early hominin presence in the Philippines to nearly 700,000 years ago (attributable to Homo erectus).
+
+5. The Neolithic Evolution & Modern Diets
+- Dietary Records: 5-day record of Val John Bryan Olaivar outlines our deep reliance on early agricultural staples, showing modern eating habits as extensions of the Neolithic Revolution.
+
+6. Urban Emergence, Architecture, and Language
+- Historic landmarks (Ostia Antica, Sint-Bavokerk, Versailles, Alcalá de Henares) and SOGIE Equality Bill support showcase language and social structures as tools for human dignity.
+
+CORE CONCLUSIONS:
+- Physical features and eating habits reflect thousands of years of evolution, domestication, and global trade.
+- Modern legal systems continuously negotiate boundaries between cultural tradition and universal human rights.
+- Kalinga excavations permanently redefine prehistory, proving that hominins inhabited the Philippine archipelago for nearly three-quarters of a million years.
+
+---
+Copyright 2026 JohnBryan. All Rights Reserved.`;
+            } else if (id === 4) {
+                filename = "Olaivar_Pascua_Lineage_Sociological_Analysis.txt";
+                content = `TITLE: A Genealogical & Sociological Analysis of the Olaivar-Pascua Lineage
+BY: Val John Bryan P. Olaivar (December 2025)
+Anthropology 100 | University of the Philippines Diliman Extension Program in Pampanga
+Faculty Evaluator: Prof. Rhyan Melendres
+
+SUMMARY OF SECTIONS:
+1. Dual Geographic Roots and Historical Migrations
+- The Olaivar Lineage: Bohol origins, migrating southward to Zamboanga del Norte and across Mindanao.
+- The Pascua Lineage: Rooted in Tuao, Cagayan, expanding into Isabela, Nueva Vizcaya, and the Ilocos region.
+- Cultural Synthesis: Visayan enterprise combined with Northern Luzon resourcefulness and tight-knit family governance.
+
+2. Ancestral Homelands and Generational Wealth
+- Tuao, Cagayan: Pascua estate acting as a socio-political anchor through agricultural land holdings and local leadership.
+- Sirawai, Zamboanga del Norte: Olaivar domain centered around a Spanish-era land acquisition of two mountains, driving agricultural expansion.
+
+3. Historical Impact, Crises, and Lost Archives
+- Mindanao Conflict: Armed MNLF/MILF conflicts in Sirawai destroyed ancestral homes, pre-war land titles, and family records.
+- Martial Law: Olaivar leaders actively organized local defense structures to safeguard communities.
+- 2015 Assassination of Angelo "Tito" Olaivar: Underlined the high physical and political risks of maintaining regional wealth and leadership in Mindanao.
+
+4. Service, Public Leadership, and Institutional Roles
+- Public and military service traditions spanning AFP Brigadier General ranks down to municipal elective leadership.
+
+5. Multilingualism, Faith, and Cultural Practices
+- Linguistic variation across seven languages (Bisaya, Tagalog, Spanish, Hiligaynon, Ilocano, Kapampangan, English). Roman Catholicism as a core moral anchor. Spaghetti as a beloved cross-generational family reunion tradition.
+
+CORE CONCLUSIONS:
+- Large territorial assets provided economic power but exposed the family to high-stakes political conflicts and tragedy.
+- The family maintained deep structural cohesion despite physical displacement and the loss of written archives.
+- The younger generation carries the duty of turning historical privilege into purposeful leadership and public service.
+
+---
+Copyright 2026 JohnBryan. All Rights Reserved.`;
+            } else if (id === 5) {
+                filename = "Olaivar_Clark_Museum_Exhibition_Critical_Analysis.txt";
+                content = `TITLE: A Critical Analysis of the Clark Museum Exhibition
+BY: Val John Bryan P. Olaivar (December 2025)
+Anthropology 100 | University of the Philippines Diliman Extension Program in Pampanga
+Faculty Evaluator: Prof. Rhyan Melendres
+
+KEY THEMES & EXHIBITION BREAKDOWN:
+1. Strategic Relevance and Academic Motivation
+- Studied within the context of being a UP Pampanga student, whose campus lies directly inside the Clark Freeport Zone.
+
+2. Historical Arc: From Base to Freeport
+- Pre-Colonial & Colonial Eras: Ancient Aeta indigenous settlements and material culture, Spanish-period trade routes, and farming transitions.
+- American Era & WWII: Rise of Clark Air Base under the U.S. Air Force and the hardships of Japanese occupation.
+- Mount Pinatubo Eruption (1991): closure of U.S. base operations and subsequent conversion of the region into a special economic zone managed by the Clark Development Corporation (CDC).
+
+3. Central Thesis & Exhibition Highlights
+- Clark represents layered environmental, cultural, and military histories. Highlights include Pinatubo eruption simulations and Aeta craft exhibits, celebrating regional Kapampangan resilience.
+
+4. Critical Interpretation & Curatorial Gaps
+- The ongoing expansion leaves anthropological questions open regarding Aeta ancestral land rights and indigenous perspectives on commercial development.
+
+CORE CONCLUSIONS:
+- Clark represents a dynamic space of reinvention where indigenous identity, military force, and natural disaster recovery converge.
+- For UP Pampanga students, the museum anchors key sociological and historical concepts in their immediate physical space.
+
+---
+Copyright 2026 JohnBryan. All Rights Reserved.`;
+            } else if (id === 6) {
+                filename = "Olaivar_Telos_Teleology_Classical_Christian_Ethics.txt";
+                content = `TITLE: A Philosophical Analysis of Telos, Teleology, and Classical-Christian Ethics
+BY: Val John Bryan P. Olaivar (December 2025)
+Prepared for Academic Presentation
+
+SUMMARY OF SECTIONS:
+1. Presentation Feedback & Farmtri Assessment
+- Positive academic evaluation on the logistics model Farmtri, highlighting the role of practical models in serving communities.
+
+2. The Concept of Telos: Manufactured vs. Natural Entities
+- Aristotle's definition of telos as an "end" or goal. Contrast between manufactured entities (made for an external function) and natural matter (possessing internal motion principles, such as rocks naturally falling).
+
+3. Comparative Teleology: Aristotle, Cicero, and Aquinas
+- Aristotle (Classical Greek): Telos as eudaimonia (earthly human flourishing) via rational virtue.
+- Cicero (Stoic/Roman): Telos as alignment with natural law, moral duty, and the common good.
+- Aquinas (Christian Scholastic): Telos as eternal union with God (the Beatific Vision).
+
+4. The Intellectual Journey of St. Thomas Aquinas
+- Syncretized Aristotelian logic into Christian theology, demonstrating that design in the cosmos implies a purposeful Creator.
+
+5. Ultimate Fulfillment: Earthly Preparation vs. Eternal Union
+- Earthly life is an ethical training ground; true fulfillment is realized after death in the Beatific Vision, combining virtue and divine grace.
+
+CORE CONCLUSIONS:
+- Human purpose evolved from classical earthly ethics to an eternal divine destination in medieval Scholasticism.
+- Aquinas proved that empirical reason and spiritual faith are complementary pathways toward understanding order in the universe.
+
+---
+Copyright 2026 JohnBryan. All Rights Reserved.`;
+            } else if (id === 7) {
+                filename = "Olaivar_PSWRI_Operational_Excellence_Information_Systems.txt";
+                content = `TITLE: How Philippine Spring Water Resources Inc. Drives Operational Excellence Through Information Systems
+BY: Val John Bryan P. Olaivar (May 2025)
+COURSE: BM 126 | University of the Philippines Diliman Extension Program (EPPO)
+
+SUMMARY OF SECTIONS:
+1. Industry Context and Business Motivation
+- Rapid Expansion: Bottled water industry grew 6.7% annually, hitting ₱55.8B market value.
+- Friction: Legacy spreadsheet systems caused high stockouts, tracking errors, and delivery delays at PSWRI.
+
+2. The Integrated IS Architecture
+- Implementation of an ERP database connecting Supply Chain (SCM) and CRM modules to achieve a unified workflow.
+
+3. Operational Performance Impact
+- Production: 15% drop in downtime; 12% rise in order completion.
+- Inventory: Accuracy pushed past 90%; 35% reduction in stockouts.
+- Logistics: Delivery durations dropped 20%; transport overheads fell 15%.
+
+CORE CONCLUSIONS:
+- Structured digital transformation is the key scaling agent for emerging market manufacturing.
+- Data-driven supply visibility hedges operations against volatile resource markets.
+
+---
+Copyright 2026 JohnBryan. All Rights Reserved.`;
+            } else if (id === 8) {
+                filename = "Olaivar_IT_Leadership_Systems_Engineering.txt";
+                content = `TITLE: Insights on IT Leadership, Systems Engineering, and Crisis Resilience
+BY: Val John Bryan P. Olaivar (May 2025)
+
+SUMMARY OF SECTIONS:
+1. Tech Leadership Insights
+- Mr. Jon Guanzon (SAP America): ERP databases represent the corporate backbone standardizing transactions across borders.
+- Mr. Jeffrey Balanag (BNP-Paribas): IT systems must blend engineering rigor with real-world crisis response, as proved during the 2011 earthquake.
+
+2. Benefits of Enterprise Software Integration
+- Real-Time Dashboards: Live operations visibility drives immediate evidence-based choices.
+- Silo Breakdowns: Automated handshakes link procurement, warehousing, finance, and human resources.
+
+CORE CONCLUSIONS:
+- Modern systems must balance standardized structural architectures with crisis adaptability.
+- IT alignment builds structural security, driving systemic efficiency during global market disruptions.
+
+---
+Copyright 2026 JohnBryan. All Rights Reserved.`;
+            } else if (id === 9) {
+                filename = "Olaivar_Ethics_Social_Media_Screening.txt";
+                content = `TITLE: The Ethical Dilemma of Recruiter Social Media Screening
+BY: Val John Bryan P. Olaivar (May 2025)
+
+SUMMARY OF SECTIONS:
+1. The Core Ethical Tension
+- The Case Against: Screening public profiles risks introducing unconscious bias, violating candidate privacy, and triggering discriminatory selection.
+- The Case For: Public networks protect brand security and provide recruiters with credentials verification pathways.
+
+2. Navigating Guardrails and Consent
+- Blurred Boundaries: Platforms like Facebook/Instagram contain personal logs, while LinkedIn hosts professional resumes. Ethical screening must establish strict consent thresholds and job-relevant metrics.
+
+CORE CONCLUSIONS:
+- Recruiters must emphasize credentials verification over personal lifestyle surveillance.
+- Respecting privacy bounds and securing candidate consent are the foundational coordinates of ethical hiring.
+
+---
+Copyright 2026 JohnBryan. All Rights Reserved.`;
+            } else if (id === 10) {
+                filename = "Olaivar_Global_Employee_Benefits_Comparison.txt";
+                content = `TITLE: A Comparative Analysis of Innovative Employee Benefits in Global and Local Enterprises
+BY: Val Bryan Olaivar (October 22, 2024)
+BM 153 Academic Report | Corporate HR Case Study
+
+SUMMARY OF SECTIONS:
+1. Corporate Comparison Frameworks
+- Shell Philippines: Direct monetary multipliers, health packages, and workspace ergonomic capital allocations.
+- Executive MNC (Grade 30+): Lifestyle allocations, car stipends, and family healthcare limits.
+- Netflix, Inc.: Non-linear, trust-oriented unlimited vacation models prioritizing employee autonomy.
+- Accenture: Structured BPO IT differential, dental/vision coverage, and work-from-home setup stipends.
+
+2. Post-Pandemic Work Adjustments
+- Tangible remote setups are supported through equipment budgets (Accenture ₱12k, Shell $800).
+- Trust and flexibility serve as strategic tools preventing employee burnout and securing key retention metrics.
+
+---
+Copyright 2026 JohnBryan. All Rights Reserved.`;
+            }
+
+            // Create invisible downloadable document element
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8;' });
+            const link = document.createElement("a");
+            const url = URL.createObjectURL(blob);
+            link.setAttribute("href", url);
+            link.setAttribute("download", filename);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        /* --- SCROLL ANIMATION (INTERSECTION OBSERVER) --- */
+        const observerOptions = {
+            root: null,
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>

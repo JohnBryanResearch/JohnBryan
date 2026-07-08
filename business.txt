@@ -1,0 +1,1838 @@
+<!--Title: Business Portfolio & Ventures:business.html-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JohnBryan | Business Portfolio & Ventures</title>
+    
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES & THEMING --- */
+        :root {
+            --bg-dark: #07090e;
+            --bg-card: #0e131f;
+            --bg-accent: #151d30;
+            --primary: #6366f1; /* Indigo */
+            --secondary: #a855f7; /* Purple */
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- CSS RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- LAYOUT WRAPPER --- */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* --- SCROLL REVEAL TRANSITIONS --- */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-smooth);
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HEADER NAVIGATION --- */
+        header {
+            background-color: rgba(7, 9, 14, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.25rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+        }
+
+        header.scrolled {
+            padding: 0.9rem 0;
+            background-color: rgba(7, 9, 14, 0.95);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1001;
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+            background: linear-gradient(135deg, #ffffff 30%, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.75rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: #ffffff;
+        }
+
+        /* Mobile Hamburger Icon */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 5px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background-color: #ffffff;
+            transition: var(--transition-smooth);
+        }
+
+        /* Toggle Active Transformation */
+        .nav-toggle.open span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .nav-toggle.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav-toggle.open span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* --- HERO HEADER / ARCHIVE INTRO --- */
+        .business-hero {
+            padding: 180px 0 50px;
+            background: radial-gradient(circle at 50% 10%, rgba(168, 85, 247, 0.1) 0%, transparent 60%);
+            text-align: center;
+            position: relative;
+        }
+
+        .business-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        .business-hero h1 span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .business-hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* --- DYNAMIC SEARCH BAR --- */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-wrapper {
+            display: flex;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 50px;
+            padding: 0.5rem 0.5rem 0.5rem 1.75rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transition: var(--transition-smooth);
+        }
+
+        .search-wrapper:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-family: inherit;
+            width: 100%;
+            padding-right: 1rem;
+        }
+
+        .search-input::placeholder {
+            color: #4b5563;
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 50px;
+            padding: 0.9rem 1.8rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-btn:hover {
+            opacity: 0.95;
+            transform: scale(1.02);
+        }
+
+        .search-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+        }
+
+        /* --- SUB-NAVIGATION FILTER MENU --- */
+        .business-submenu {
+            background-color: rgba(14, 19, 31, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 0.5rem;
+            margin: 0 auto 3.5rem;
+            max-width: 1100px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .submenu-btn {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-muted);
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .submenu-btn:hover {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .submenu-btn.active {
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.1);
+        }
+
+        .submenu-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.2;
+        }
+
+        /* --- BUSINESSES MAIN CONTAINER --- */
+        .business-main {
+            padding-bottom: 120px;
+            flex-grow: 1;
+        }
+
+        .business-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3.5rem;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 5rem 0;
+            background: var(--bg-card);
+            border-radius: 24px;
+            border: 1px dashed rgba(255, 255, 255, 0.08);
+        }
+
+        .no-results h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .no-results p {
+            color: var(--text-muted);
+        }
+
+        /* --- VENTURE CARD DESIGN --- */
+        .venture-card {
+            background: var(--bg-card);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            transition: var(--transition-smooth);
+        }
+
+        .venture-card:hover {
+            border-color: rgba(168, 85, 247, 0.2);
+            box-shadow: 0 30px 60px rgba(168, 85, 247, 0.08);
+        }
+
+        .card-header-main {
+            padding: 3rem 3rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .venture-badge {
+            background: rgba(168, 85, 247, 0.15);
+            color: #c084fc;
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .venture-badge.culinary { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+        .venture-badge.tourism { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+        .venture-badge.industrial { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+        .venture-badge.tech { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+
+        .venture-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.3;
+            max-width: 850px;
+            margin-bottom: 1rem;
+        }
+
+        .venture-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-location {
+            font-weight: 600;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .meta-location svg {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: var(--secondary);
+            stroke-width: 2.5;
+        }
+
+        .dot-divider {
+            width: 4px;
+            height: 4px;
+            background-color: var(--text-muted);
+            border-radius: 50%;
+        }
+
+        .btn-view-venture {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 50px;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-view-venture:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+            box-shadow: 0 5px 15px rgba(168, 85, 247, 0.3);
+        }
+
+        .venture-tagline {
+            padding: 2rem 3rem;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .venture-tagline h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .venture-tagline p {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: #ffffff;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        /* Expandable Venture Drawer */
+        .venture-full-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            background-color: rgba(7, 9, 14, 0.4);
+        }
+
+        .venture-full-body.expanded {
+            max-height: 15000px;
+        }
+
+        .full-body-content {
+            padding: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        /* Inner blocks layout grid */
+        .venture-info-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+        }
+
+        .info-description h3 {
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 1.25rem;
+            font-family: 'Playfair Display', serif;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 0.5rem;
+        }
+
+        .info-description p {
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Promotion Box Highlight */
+        .promo-highlight-box {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin: 1.5rem 0;
+        }
+
+        .promo-highlight-box h5 {
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .promo-highlight-box h5 svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--secondary);
+            stroke-width: 2.5;
+            fill: none;
+        }
+
+        .promo-highlight-box p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+            color: var(--text-main);
+        }
+
+        /* Bullet listings */
+        .feature-bullets {
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-bullets li {
+            list-style: none;
+            position: relative;
+            padding-left: 24px;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .feature-bullets li::before {
+            content: '•';
+            color: var(--secondary);
+            position: absolute;
+            left: 5px;
+            font-weight: bold;
+        }
+
+        .feature-bullets li strong {
+            color: #ffffff;
+        }
+
+        /* Info sidebar block for contacts and actions */
+        .info-sidebar {
+            background-color: var(--bg-accent);
+            padding: 2.25rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            height: fit-content;
+        }
+
+        .info-sidebar h4 {
+            color: var(--secondary);
+            font-size: 1.1rem;
+            margin-bottom: 1.25rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.25rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+        }
+
+        .contact-row svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        .contact-row a {
+            color: var(--text-main);
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        .contact-row a:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        /* Action elements inside sidebars */
+        .sidebar-action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border-radius: 50px;
+            padding: 0.85rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            margin-top: 1rem;
+        }
+
+        .sidebar-action-btn:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-color: transparent;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Table elements inside expansion spaces */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .venture-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(255, 255, 255, 0.01);
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .venture-table th, .venture-table td {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .venture-table th {
+            background-color: rgba(168, 85, 247, 0.1);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .venture-table td {
+            color: var(--text-muted);
+        }
+
+        .venture-table tr:hover td {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.01);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #05070a;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 5rem 0 2.5rem;
+            margin-top: auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            align-items: start;
+        }
+
+        .footer-about {
+            max-width: 450px;
+        }
+
+        .footer-about .brand-logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-about p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-social-wrapper h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1.25rem;
+            text-align: right;
+        }
+
+        .social-row {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .social-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+
+        .social-circle svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .social-circle:hover {
+            color: #ffffff;
+            background-color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .footer-divider {
+            border: none;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-legal a {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-legal a:hover {
+            color: #ffffff;
+        }
+
+        .footer-copyright {
+            color: #4b5563;
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVENESS --- */
+        @media (max-width: 992px) {
+            .business-hero h1 {
+                font-size: 2.75rem;
+            }
+
+            .business-submenu {
+                padding: 0.75rem;
+                gap: 0.25rem;
+            }
+
+            .submenu-btn {
+                font-size: 0.8rem;
+                padding: 0.6rem 0.9rem;
+            }
+
+            .venture-info-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2.5rem;
+            }
+
+            .footer-about {
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-social-wrapper h4 {
+                text-align: center;
+            }
+
+            .social-row {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .card-header-main {
+                padding: 2rem 2rem 1.25rem;
+                flex-direction: column;
+            }
+
+            .venture-tagline {
+                padding: 1.5rem 2rem;
+            }
+
+            .full-body-content {
+                padding: 2rem;
+            }
+
+            .btn-view-venture {
+                margin-top: 1rem;
+            }
+
+            /* Mobile Navigation Toggle */
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-dark);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                flex-direction: column;
+                gap: 0;
+                padding: 1.5rem 0;
+                transform: translateY(-150%);
+                opacity: 0;
+                transition: var(--transition-smooth);
+                z-index: 999;
+                pointer-events: none;
+            }
+
+            .nav-menu.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .nav-menu li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 1rem;
+                font-size: 1.05rem;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION -->
+    <header id="mainHeader">
+        <div class="container nav-container">
+            <a href="index.html" class="brand-logo">
+                <span class="brand-name">JohnBryan.</span>
+            </a>
+
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="academic.html" class="nav-link">Academic Release</a></li>
+                    <li><a href="stories.html" class="nav-link">Opinions</a></li>
+                    <li><a href="stories.html" class="nav-link">Stories</a></li>
+                    <li><a href="#" class="nav-link active">Business</a></li>
+                    <li><a href="index.html#releases" class="nav-link">Press Release</a></li>
+                    <li><a href="index.html#about" class="nav-link">About Us</a></li>
+                    <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO INTRODUCTORY BANNER -->
+    <section class="business-hero">
+        <div class="container">
+            <span class="venture-badge" style="background: rgba(168, 85, 247, 0.15); color: #c084fc;">Venture Matrix</span>
+            <h1>Enterprise & <span>Investments</span></h1>
+            <p>A multi-disciplinary ecosystem spanning creative cafés, strategic transport corridors, leisure resort operations, maritime logistics, and global technology studios.</p>
+            
+            <!-- Dynamic Search Block -->
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search by venture name, tag, or regional office location..." aria-label="Search Ventures">
+                    <button class="search-btn" id="searchBtn">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        Search
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE SUB-MENU FILTERS -->
+    <div class="container">
+        <nav class="business-submenu" id="submenuFilters">
+            <button class="submenu-btn active" data-filter="all">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                All Ventures
+            </button>
+            <button class="submenu-btn" data-filter="culinary">
+                <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 8v4l3 3"/></svg>
+                F&B & Cafés
+            </button>
+            <button class="submenu-btn" data-filter="tourism">
+                <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 012-2h10a2 2 0 012 2v16M9 11h2m-2 4h2m4-4h2m-2 4h2"/></svg>
+                Travel & Resorts
+            </button>
+            <button class="submenu-btn" data-filter="industrial">
+                <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                Maritime & Energy
+            </button>
+            <button class="submenu-btn" data-filter="tech">
+                <svg viewBox="0 0 24 24"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                Creative & Tech
+            </button>
+        </nav>
+    </div>
+
+    <!-- MAIN PORTFOLIO MODULES -->
+    <main class="business-main">
+        <div class="container">
+            
+            <div class="no-results" id="noResultsBlock">
+                <h3>No Ventures Found</h3>
+                <p>We couldn't find any enterprise matching your search query. Try typing terms like "Bulacan", "Zambales", "Resort", "LPG", "Ferry", or "Pangasinan".</p>
+            </div>
+
+            <div class="business-list" id="businessList">
+                
+                <!-- VENTURE 1: Katoto Mahumaling -->
+                <article class="venture-card scroll-reveal" data-category="culinary" data-searchable="katoto mahumaling guiguinto bulacan food beverage cafe beverage coke float reopening sweet cream dessert">
+                    <div class="card-header-main">
+                        <div>
+                            <span class="venture-badge culinary">F&B & Cafés</span>
+                            <h2 class="venture-title">Katoto Mahumaling</h2>
+                            <div class="venture-meta">
+                                <span class="meta-location">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="#000"/></svg>
+                                    Guiguinto, Bulacan
+                                </span>
+                                <div class="dot-divider"></div>
+                                <span>Est. 2021</span>
+                            </div>
+                        </div>
+                        <button class="btn-view-venture">
+                            <span>View Details</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                    </div>
+                    <div class="venture-tagline">
+                        <h4>Brand Tagline</h4>
+                        <p>“Lambing na dumadaloy. Lanyos na Bukal.”</p>
+                    </div>
+                    <div class="venture-full-body">
+                        <div class="full-body-content">
+                            <div class="venture-info-grid">
+                                <div class="info-description">
+                                    <h3>Reopening Celebration Announcement</h3>
+                                    <p>The wait is almost over! We are absolutely thrilled to welcome you back as we officially reopen our doors once again on <strong>July 11, 2026</strong>. Get ready to treat yourself to your favorite culinary drafts all over again—including our signature, ultimate <strong>Coke Float</strong>! A classic, creamy, and deeply refreshing treat perfect to cool down any tropical day.</p>
+                                    <p>Our kitchen and lounge have been carefully redesigned to offer a warm, aesthetic dining experience perfect for families, peer groups, and visual journals. Mark your calendars, bring your favorite people, and let the good times flow!</p>
+                                    
+                                    <div class="promo-highlight-box">
+                                        <h5>
+                                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                            Opening Day Special (July 11, 2026)
+                                        </h5>
+                                        <p>Bring a peer on our grand opening weekend and unlock customized menu loyalty points with every premium beverage blend ordered!</p>
+                                    </div>
+                                </div>
+                                <div class="info-sidebar">
+                                    <h4>Contact & Inquiries</h4>
+                                    
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                                        <a href="https://www.facebook.com/KatotoMahumaling" target="_blank" rel="noopener noreferrer">fb.com/KatotoMahumaling</a>
+                                    </div>
+
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                                        <a href="mailto:katotomahumaling@gmail.com">katotomahumaling@gmail.com</a>
+                                    </div>
+
+                                    <button class="sidebar-action-btn" onclick="window.open('https://www.facebook.com/KatotoMahumaling', '_blank')">Follow on Facebook</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- VENTURE 2: JCafe -->
+                <article class="venture-card scroll-reveal" data-category="culinary" data-searchable="jcafe jacqcafe dagupan pangasinan bread pastry drink coffee culinary food cafe">
+                    <div class="card-header-main">
+                        <div>
+                            <span class="venture-badge culinary">F&B & Cafés</span>
+                            <h2 class="venture-title">JCafe (Jacq's Cafe)</h2>
+                            <div class="venture-meta">
+                                <span class="meta-location">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="#000"/></svg>
+                                    Dagupan, Pangasinan
+                                </span>
+                                <div class="dot-divider"></div>
+                                <span>Pangasinan Favorite</span>
+                            </div>
+                        </div>
+                        <button class="btn-view-venture">
+                            <span>View Details</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                    </div>
+                    <div class="venture-tagline">
+                        <h4>Vibe Statement</h4>
+                        <p>"Serving comfort in every bite—breads, pastries & drinks made with love. Your go-to Pangasinan café ☕️"</p>
+                    </div>
+                    <div class="venture-full-body">
+                        <div class="full-body-content">
+                            <div class="venture-info-grid">
+                                <div class="info-description">
+                                    <h3>A Sanctuary for Coffee & Pastry Connoisseurs</h3>
+                                    <p>Nestled in the historic trade corridors of Dagupan, JCafe provides a warm escape from the daily metropolitan rush. Crafted out of a genuine appreciation for artisan baking, our coffee shop produces handcrafted breads and fine pastries freshly baked at dawn every single morning.</p>
+                                    <p>From deep-rich cold brews to locally integrated pastry ingredients, our menu honors the unique coastal heritage of Pangasinan while offering a clean, contemporary setting designed for remote creative work and personal retreats.</p>
+                                    
+                                    <ul class="feature-bullets">
+                                        <li><strong>Handcrafted Pastries:</strong> Freshly rolled croissants, artisan baguettes, and sweet specialty cakes.</li>
+                                        <li><strong>Premium Espresso:</strong> Locally sourced Single-Origin beans prepared by champion baristas.</li>
+                                        <li><strong>Co-Working Infrastructure:</strong> Lightning-fast Wi-Fi terminals and cozy seating clusters with dedicated power points.</li>
+                                    </ul>
+                                </div>
+                                <div class="info-sidebar">
+                                    <h4>Contact & Inquiries</h4>
+                                    
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                                        <a href="https://www.facebook.com/Jacqcafe" target="_blank" rel="noopener noreferrer">fb.com/Jacqcafe</a>
+                                    </div>
+
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                                        <a href="mailto:info@jacqcafe.com">info@jacqcafe.com</a>
+                                    </div>
+
+                                    <button class="sidebar-action-btn" onclick="window.open('https://www.facebook.com/Jacqcafe', '_blank')">Explore Menu Options</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- VENTURE 3: Rosalinda Convenience Store -->
+                <article class="venture-card scroll-reveal" data-category="culinary" data-searchable="rosalinda convenience store retail shop daily essentials snacks bulacan guiguinto marilao sta maria groceries local provider">
+                    <div class="card-header-main">
+                        <div>
+                            <span class="venture-badge culinary">F&B & Cafés</span>
+                            <h2 class="venture-title">Rosalinda Convenience Store</h2>
+                            <div class="venture-meta">
+                                <span class="meta-location">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="#000"/></svg>
+                                    Guiguinto, Marilao, Sta. Maria (Bulacan)
+                                </span>
+                                <div class="dot-divider"></div>
+                                <span>Established: 2009</span>
+                            </div>
+                        </div>
+                        <button class="btn-view-venture">
+                            <span>View Details</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                    </div>
+                    <div class="venture-tagline">
+                        <h4>Mission Statement</h4>
+                        <p>"Bringing seamless accessibility, quick-stop comfort, and fresh daily provisions to our local Bulacan neighborhoods."</p>
+                    </div>
+                    <div class="venture-full-body">
+                        <div class="full-body-content">
+                            <div class="venture-info-grid">
+                                <div class="info-description">
+                                    <h3>A Corner-Stone of Local Convenience in Bulacan</h3>
+                                    <p>Since establishing our flagship doors in 2009, Rosalinda Convenience Store has focused on serving local Bulacan communities with reliable service and daily household resources. Today, Rosalinda operates three strategically placed branches across the province: <strong>Guiguinto, Marilao, and Sta. Maria</strong>.</p>
+                                    <p>Recognized as one of the region's top independent convenience networks, Rosalinda provides late-night security, ready-to-eat hot snacks, ice-cold beverages, and home essentials. Our stores act as reliable neighborhood hubs, keeping our doors open so families can access what they need, when they need it.</p>
+                                    
+                                    <ul class="feature-bullets">
+                                        <li><strong>Guiguinto Branch:</strong> Serving the high-traffic municipal center and neighboring residential zones.</li>
+                                        <li><strong>Marilao Branch:</strong> Strategically situated to cater to daily commuters and late-night highway travelers.</li>
+                                        <li><strong>Sta. Maria Branch:</strong> Anchored near local school networks and neighborhood subdivisions.</li>
+                                    </ul>
+                                </div>
+                                <div class="info-sidebar">
+                                    <h4>Contact & Inquiries</h4>
+                                    
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                                        <a href="#" target="_blank" rel="noopener noreferrer">fb.com/RosalindaConvenience</a>
+                                    </div>
+
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                                        <a href="mailto:rosalindaconvenience@gmail.com">rosalindaconvenience@gmail.com</a>
+                                    </div>
+
+                                    <button class="sidebar-action-btn" onclick="location.href='mailto:rosalindaconvenience@gmail.com?subject=Rosalinda Business Inquiry'">Inquire About Partnerships</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- VENTURE 4: Rosaoda Rice Retailer -->
+                <article class="venture-card scroll-reveal" data-category="culinary" data-searchable="rosaoda rice retailer distributor bulacan guiguinto bocaue balagtas pandi cagayan fields direct farm agricultural grain trade dinorado sinandomeng">
+                    <div class="card-header-main">
+                        <div>
+                            <span class="venture-badge culinary">F&B & Cafés</span>
+                            <h2 class="venture-title">Rosaoda Rice Retailer</h2>
+                            <div class="venture-meta">
+                                <span class="meta-location">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="#000"/></svg>
+                                    Guiguinto, Bocaue, Balagtas, Pandi
+                                </span>
+                                <div class="dot-divider"></div>
+                                <span>Cagayan Farm Source</span>
+                            </div>
+                        </div>
+                        <button class="btn-view-venture">
+                            <span>View Details</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                    </div>
+                    <div class="venture-tagline">
+                        <h4>Supply Promise</h4>
+                        <p>"Direct farm-to-table distribution of premium-grade northern grains, grown in the fields of Cagayan and delivered fresh to Bulacan homes."</p>
+                    </div>
+                    <div class="venture-full-body">
+                        <div class="full-body-content">
+                            <div class="venture-info-grid">
+                                <div class="info-description">
+                                    <h3>Inter-Regional Agrarian Supply Integrity</h3>
+                                    <p>Rosaoda Rice Retailer stands as a high-quality rice distributor in Bulacan, primarily serving the province's key 5th District communities: <strong>Guiguinto, Bocaue, Balagtas, and Pandi</strong>. We maintain price stability and high crop quality through our direct-from-farm business model.</p>
+                                    <p>Our complete grain catalog is harvested directly from our own private agricultural rice fields located in the fertile plains of the <strong>Cagayan Province</strong>. By bypassing traditional middle-tier trading loops, we guarantee that every sack of rice delivered to Bulacan meets rigorous quality, grain-length, and culinary standards.</p>
+                                    
+                                    <ul class="feature-bullets">
+                                        <li><strong>Guaranteed Origin:</strong> 100% sourced from the mineral-rich volcanic soil beds of our private Cagayan rice estates.</li>
+                                        <li><strong>Regional Support:</strong> Direct-to-retail supply streams serving Bocaue, Balagtas, Guiguinto, and Pandi.</li>
+                                        <li><strong>Premium Standards:</strong> Supplying clean-milled Sinandomeng, high-aroma Dinorado, and premium Jasmine grains.</li>
+                                    </ul>
+                                </div>
+                                <div class="info-sidebar">
+                                    <h4>Order Despatch Office</h4>
+                                    
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                                        <a href="#" target="_blank" rel="noopener noreferrer">fb.com/RosaodaRiceRetail</a>
+                                    </div>
+
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                                        <a href="mailto:rosaodarice@gmail.com">rosaodarice@gmail.com</a>
+                                    </div>
+
+                                    <button class="sidebar-action-btn" onclick="location.href='mailto:rosaodarice@gmail.com?subject=Rice Bulk Supply Booking'">Book Wholesale Volume</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- VENTURE 5: Gasolbo Corporation -->
+                <article class="venture-card scroll-reveal" data-category="industrial" data-searchable="gasolbo corporation lpg company subic zambales marilao bulacan cabanatuan nueva ecija iligan cebu logistics energy industrial distribution">
+                    <div class="card-header-main">
+                        <div>
+                            <span class="venture-badge industrial">Maritime & Energy</span>
+                            <h2 class="venture-title">Gasolbo Corporation</h2>
+                            <div class="venture-meta">
+                                <span class="meta-location">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="#000"/></svg>
+                                    Zambales, Bulacan, Nueva Ecija
+                                </span>
+                                <div class="dot-divider"></div>
+                                <span>Founded: 2014</span>
+                            </div>
+                        </div>
+                        <button class="btn-view-venture">
+                            <span>View Details</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                    </div>
+                    <div class="venture-tagline">
+                        <h4>Corporate Milestone</h4>
+                        <p>"Celebrating over a decade of safe, reliable, and energy-secure household and commercial LPG distribution."</p>
+                    </div>
+                    <div class="venture-full-body">
+                        <div class="full-body-content">
+                            <div class="venture-info-grid">
+                                <div class="info-description">
+                                    <h3>National Energy Logistics & Expansion</h3>
+                                    <p>Founded back in 2014, Gasolbo Corporation has steadily established itself as a reliable anchor in the Philippine Liquefied Petroleum Gas (LPG) market. Originally serving the strategic industrial corridors of Subic, Zambales, the company has rapidly grown its storage and bottling networks into Marilao, Bulacan and Cabanatuan, Nueva Ecija.</p>
+                                    <p>To support high economic growth across the archipelago, Gasolbo is currently executing a major logistics expansion. This includes upgrading fleet operations and shipping assets to enter new regional hubs in <strong>Iligan City, Lanao Del Norte</strong> and <strong>Cebu City, Cebu</strong>, ensuring secure clean fuel delivery for families and industrial enterprises alike.</p>
+                                    
+                                    <div class="table-responsive">
+                                        <table class="venture-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Regional Terminal Depot</th>
+                                                    <th>Operational Capacity Type</th>
+                                                    <th>Primary Distribution Zone</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><strong>Subic Terminal</strong></td>
+                                                    <td>Marine Intake & Primary Storage</td>
+                                                    <td>West Luzon Corridor & Zambales</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Marilao Depot</strong></td>
+                                                    <td>High-Capacity Bottling & Cylinder Recertification</td>
+                                                    <td>Metro Manila & Bulacan</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Cabanatuan Hub</strong></td>
+                                                    <td>Centralized Aggregation & Logistics</td>
+                                                    <td>Central Luzon & Agrarian Regions</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Cebu Depot (Active Expansion)</strong></td>
+                                                    <td>Inter-Island Marine Transport Node</td>
+                                                    <td>Visayas Region Development Link</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Iligan Terminal (Active Expansion)</strong></td>
+                                                    <td>Industrial Fuel Pipeline Infrastructure</td>
+                                                    <td>Northern Mindanao Logistics Loop</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="info-sidebar">
+                                    <h4>Corporate Office Contact</h4>
+                                    
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                                        <a href="https://www.facebook.com/montenegroinc" target="_blank" rel="noopener noreferrer">fb.com/GasolboCorp</a>
+                                    </div>
+
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                                        <a href="mailto:operations.msli@gmail.com">logistics@gasolbo.com</a>
+                                    </div>
+
+                                    <button class="sidebar-action-btn" onclick="location.href='mailto:operations.msli@gmail.com?subject=Gasolbo Partnership Inquiry'">Request Logistics Quote</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- VENTURE 6: Valohnyan Tours and Travel -->
+                <article class="venture-card scroll-reveal" data-category="tourism" data-searchable="valohnyan tours travel journey agency pandemic ticket visa assist Europe America province partner logistics reservation">
+                    <div class="card-header-main">
+                        <div>
+                            <span class="venture-badge tourism">Travel & Resorts</span>
+                            <h2 class="venture-title">Valohnyan Tours & Travel</h2>
+                            <div class="venture-meta">
+                                <span class="meta-location">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="#000"/></svg>
+                                    Multi-Province Partner Grid
+                                </span>
+                                <div class="dot-divider"></div>
+                                <span>Established: Pandemic Era</span>
+                            </div>
+                        </div>
+                        <button class="btn-view-venture">
+                            <span>View Details</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                    </div>
+                    <div class="venture-tagline">
+                        <h4>Value Pitch</h4>
+                        <p>"Valohnyan Journey offers services ideal to get the best deals that save your time and money!"</p>
+                    </div>
+                    <div class="venture-full-body">
+                        <div class="full-body-content">
+                            <div class="venture-info-grid">
+                                <div class="info-description">
+                                    <h3>Comprehensive Global Passenger Solutions</h3>
+                                    <p>Born out of the challenging logistics shifts of the pandemic era, Valohnyan Journey has grown into a highly trusted partner for international travel. We specialize in providing end-to-end travel management that streamlines flight plans, local transport, and accommodation reservations into smooth, stress-free trips.</p>
+                                    <p>Our core strengths lie in navigating international travel standards. We offer specialized document processing and visa consultation services for travelers heading to <strong>European (Schengen Area)</strong> and <strong>American</strong> destinations. In addition, we are partnered with twelve distinct Philippine provinces to organize customized, deep local travel packages.</p>
+                                    
+                                    <ul class="feature-bullets">
+                                        <li><strong>Visa Assistance:</strong> Dedicated legal guidance for visa filings for the US, UK, Schengen, and Asian territories.</li>
+                                        <li><strong>Domestic Partnerships:</strong> Tailored package tours spanning 12 provinces for authentic cultural and nature tours.</li>
+                                        <li><strong>Corporate Ticketing:</strong> Premium group flight bookings and travel expense reporting platforms.</li>
+                                    </ul>
+                                </div>
+                                <div class="info-sidebar">
+                                    <h4>Contact & Inquiries</h4>
+                                    
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                                        <a href="https://www.facebook.com/ValohnyanJourney" target="_blank" rel="noopener noreferrer">fb.com/ValohnyanJourney</a>
+                                    </div>
+
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                                        <a href="mailto:valohnyanjourney@gmail.com">valohnyanjourney@gmail.com</a>
+                                    </div>
+
+                                    <button class="sidebar-action-btn" onclick="window.open('https://www.facebook.com/ValohnyanJourney', '_blank')">Consult Travel Specialist</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- VENTURE 7: Subic Waterfront View Resort -->
+                <article class="venture-card scroll-reveal" data-category="tourism" data-searchable="subic waterfront view resort zambales pools parking events premium budget accommodation pinatubo historical">
+                    <div class="card-header-main">
+                        <div>
+                            <span class="venture-badge tourism">Travel & Resorts</span>
+                            <h2 class="venture-title">Subic Waterfront View Resort</h2>
+                            <div class="venture-meta">
+                                <span class="meta-location">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="#000"/></svg>
+                                    Subic, Zambales
+                                </span>
+                                <div class="dot-divider"></div>
+                                <span>Founded: Pre-Pinatubo Eruption</span>
+                            </div>
+                        </div>
+                        <button class="btn-view-venture">
+                            <span>View Details</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                    </div>
+                    <div class="venture-tagline">
+                        <h4>Brand Promise</h4>
+                        <p>"Experience the ultimate getaway — from budget-friendly to premium rooms, the biggest pools, spacious parking, and a grand event area."</p>
+                    </div>
+                    <div class="venture-full-body">
+                        <div class="full-body-content">
+                            <div class="venture-info-grid">
+                                <div class="info-description">
+                                    <h3>A Legacy of West Luzon Hospitality</h3>
+                                    <p>With roots reaching back to the years before the historic 1991 Mount Pinatubo eruption, Subic Waterfront View Resort stands as a testament to durability and quality service in West Luzon. Over the decades, we have continuously expanded to offer the perfect mix of budget-friendly accommodations and luxury executive suites.</p>
+                                    <p>Our property boasts some of the largest swimming pool systems in Subic, backed by expansive parking structures. Our crown jewel is the Grand Event Arena—a highly flexible, beautifully designed open venue capable of hosting over a thousand guests, making us a top choice for national corporate summits, conventions, and destination weddings.</p>
+                                    
+                                    <ul class="feature-bullets">
+                                        <li><strong>Grand Event Arena:</strong> Professional stage setups and banqueting capabilities for up to 1,200 guests.</li>
+                                        <li><strong>Pool Structures:</strong> Expansive multi-depth fresh and saltwater pools for kids and adults.</li>
+                                        <li><strong>Accommodations:</strong> 150+ rooms ranging from backpacking pods to premium executive seaside suites.</li>
+                                    </ul>
+                                </div>
+                                <div class="info-sidebar">
+                                    <h4>Reservation Desk</h4>
+                                    
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                                        <a href="https://www.facebook.com/subicwaterfront" target="_blank" rel="noopener noreferrer">fb.com/subicwaterfront</a>
+                                    </div>
+
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                                        <a href="mailto:subicfrontdesk@gmail.com">subicfrontdesk@gmail.com</a>
+                                    </div>
+
+                                    <button class="sidebar-action-btn" onclick="window.open('https://www.facebook.com/subicwaterfront', '_blank')">Check Room Availability</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- VENTURE 8: Kapitan's Liwa Resort -->
+                <article class="venture-card scroll-reveal" data-category="tourism" data-searchable="kapitan's liwa resort san felipe zambales beach surf spot escape relaxation metro promo reel video">
+                    <div class="card-header-main">
+                        <div>
+                            <span class="venture-badge tourism">Travel & Resorts</span>
+                            <h2 class="venture-title">Kapitan's Liwa Resort</h2>
+                            <div class="venture-meta">
+                                <span class="meta-location">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="#000"/></svg>
+                                    San Felipe, Zambales
+                                </span>
+                                <div class="dot-divider"></div>
+                                <span>Surf Paradise Escape</span>
+                            </div>
+                        </div>
+                        <button class="btn-view-venture">
+                            <span>View Details</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                    </div>
+                    <div class="venture-tagline">
+                        <h4>Beach Ethos</h4>
+                        <p>"Barangay Liw-Liwa in San Felipe Zambales is a premier Surf Spot. A space to relax, unplug, and forget all the stressful noise of the Metro."</p>
+                    </div>
+                    <div class="venture-full-body">
+                        <div class="full-body-content">
+                            <div class="venture-info-grid">
+                                <div class="info-description">
+                                    <h3>Your Surf Haven & Back-to-Nature Hideaway</h3>
+                                    <p>Brgy. Liw-Liwa is celebrated as one of West Luzon’s premier surf and skimboarding destinations. Kapitan’s Liwa Resort offers a rustic, beautifully styled haven set amidst the pines, matching the natural, laidback spirit of the surrounding coastline.</p>
+                                    <p>Designed specifically for travelers wanting to escape the stress of city life, our resort features native-inspired architecture, open social lounges, and direct access to Liw-Liwa’s iconic sandy surf beach. Unplug from your devices, catch the morning waves, and share stories around our cozy evening firepits.</p>
+                                    
+                                    <div class="promo-highlight-box">
+                                        <h5>
+                                            <svg viewBox="0 0 24 24"><path d="M15 10l5-3v10l-5-3v-4zM4 6h10a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2z"/></svg>
+                                            Watch Our Visual Promos
+                                        </h5>
+                                        <p>Get a feel for the local surf scene and resort vibe by viewing our highly popular promotional video directly on Facebook!</p>
+                                        <button class="sidebar-action-btn" style="margin-top: 1rem; background: var(--secondary);" onclick="window.open('http://facebook.com/reel/857631324072133/?s=single_unit', '_blank')">Watch Reel on Facebook</button>
+                                    </div>
+                                </div>
+                                <div class="info-sidebar">
+                                    <h4>Booking & Inquiries</h4>
+                                    
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                                        <a href="https://www.facebook.com/KapitansLiwa" target="_blank" rel="noopener noreferrer">fb.com/KapitansLiwa</a>
+                                    </div>
+
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                                        <a href="mailto:kapitansliwaresort@gmail.com">kapitansliwaresort@gmail.com</a>
+                                    </div>
+
+                                    <button class="sidebar-action-btn" onclick="window.open('https://www.facebook.com/KapitansLiwa', '_blank')">Book Your Stay Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- VENTURE 9: Montenegro Shipping Lines Incorporated -->
+                <article class="venture-card scroll-reveal" data-category="industrial" data-searchable="montenegro shipping lines incorporated MSLI ro-ro ferry roll on passenger marine cargo transit connection islands logistics">
+                    <div class="card-header-main">
+                        <div>
+                            <span class="venture-badge industrial">Maritime & Logistics</span>
+                            <h2 class="venture-title">Montenegro Shipping Lines</h2>
+                            <div class="venture-meta">
+                                <span class="meta-location">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="#000"/></svg>
+                                    Archipelagic Route Network
+                                </span>
+                                <div class="dot-divider"></div>
+                                <span>National Infrastructure</span>
+                            </div>
+                        </div>
+                        <button class="btn-view-venture">
+                            <span>View Details</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                    </div>
+                    <div class="venture-tagline">
+                        <h4>Service Mandate</h4>
+                        <p>"Our company provides passenger & commercial marine transportation services with our roll-on/roll-off fleet. We connect island to island, building national connections."</p>
+                    </div>
+                    <div class="venture-full-body">
+                        <div class="full-body-content">
+                            <div class="venture-info-grid">
+                                <div class="info-description">
+                                    <h3>Crucial Sea-Lanes for Archipelagic Commerce</h3>
+                                    <p>Montenegro Shipping Lines Inc. serves as a foundational link in the Philippines' nautical highway system. By operating a modern fleet of Roll-on/Roll-off (Ro-Ro) vessels and fast passenger ferries, we bridge the gap between islands to keep people and vital goods moving.</p>
+                                    <p>From day-to-day commuter travel to large-scale commercial cargo logistics, MSLI provides the vital, safe transit infrastructure that links local agricultural producers with central urban markets across the Visayas, Luzon, and Mindanao ports.</p>
+                                    
+                                    <ul class="feature-bullets">
+                                        <li><strong>Ro-Ro Intermodal Freight:</strong> Easy transport for container trucks, public buses, and private passenger vehicles.</li>
+                                        <li><strong>Strict Safety Management:</strong> Full compliance with MARINA regulatory frameworks and safety protocols.</li>
+                                        <li><strong>Comprehensive Route Coverage:</strong> Connecting major transit corridors, including Batangas, Mindoro, Panay, Cebu, and Masbate.</li>
+                                    </ul>
+                                </div>
+                                <div class="info-sidebar">
+                                    <h4>Port Operations Office</h4>
+                                    
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                                        <a href="https://www.facebook.com/montenegroinc" target="_blank" rel="noopener noreferrer">fb.com/montenegroinc</a>
+                                    </div>
+
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                                        <a href="mailto:operations.msli@gmail.com">operations.msli@gmail.com</a>
+                                    </div>
+
+                                    <button class="sidebar-action-btn" onclick="window.open('https://www.facebook.com/montenegroinc', '_blank')">View Shipping Schedules</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- VENTURE 10: Pea Development Studio -->
+                <article class="venture-card scroll-reveal" data-category="tech" data-searchable="pea development studio gaming software coding Roblox tech multiplayer peak interactive visits dreamers">
+                    <div class="card-header-main">
+                        <div>
+                            <span class="venture-badge tech">Creative & Tech</span>
+                            <h2 class="venture-title">Pea Development Studio</h2>
+                            <div class="venture-meta">
+                                <span class="meta-location">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="#000"/></svg>
+                                    Global Digital Workspace
+                                </span>
+                                <div class="dot-divider"></div>
+                                <span>Founded: 2018</span>
+                            </div>
+                        </div>
+                        <button class="btn-view-venture">
+                            <span>View Details</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition: var(--transition-smooth);"><path d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                    </div>
+                    <div class="venture-tagline">
+                        <h4>Studio Milestone</h4>
+                        <p>"Founded by a group of young dreamers, Pea Development Studio has grown into a powerhouse with over 10,000 peak concurrent players and 120+ million total visits."</p>
+                    </div>
+                    <div class="venture-full-body">
+                        <div class="full-body-content">
+                            <div class="venture-info-grid">
+                                <div class="info-description">
+                                    <h3>Shaping the Future of Shared Virtual Experiences</h3>
+                                    <p>At Pea Development Studio, we believe that no idea is too wild. Since launching in 2018, our independent game studio has grown from a passionate passion project into an interactive entertainment hub, creating immersive virtual worlds that have captured the interest of over 120 million visitors globally.</p>
+                                    <p>With an active development pipeline focusing on highly social, community-driven multiplayer platforms, we are expanding our engineering and design teams. We are actively seeking passionate developers, 3D modelers, and creative writers who want to build the next generation of social gaming experiences with us.</p>
+                                    
+                                    <div class="table-responsive">
+                                        <table class="venture-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Key Metric</th>
+                                                    <th>Performance Milestone Value</th>
+                                                    <th>Global Audience Focus</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><strong>Total Player Visits</strong></td>
+                                                    <td>120,000,000+ Lifetime Hits</td>
+                                                    <td>Highly Distributed Worldwide Traffic</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Peak Concurrent Players</strong></td>
+                                                    <td>10,000+ Active Simultaneous Users</td>
+                                                    <td>Real-Time Scalable Server Frameworks</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Founding Year</strong></td>
+                                                    <td>Est. 2018 (8 Years Continuous Expansion)</td>
+                                                    <td>Community-Focused Indie Game Core</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="info-sidebar">
+                                    <h4>Recruitment & Partnerships</h4>
+                                    
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                                        <a href="https://www.facebook.com/profile.php?id=61591184023027" target="_blank" rel="noopener noreferrer">fb.com/PeaDevStudio</a>
+                                    </div>
+
+                                    <div class="contact-row">
+                                        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                                        <a href="mailto:pea.developmentstudio@gmail.com">pea.developmentstudio@gmail.com</a>
+                                    </div>
+
+                                    <button class="sidebar-action-btn" onclick="location.href='mailto:pea.developmentstudio@gmail.com?subject=Pea Studio Job Application'">Submit Developer Resume</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="brand-logo">
+                        <span class="brand-name">JohnBryan.</span>
+                    </a>
+                    <p>A multi-disciplinary laboratory documenting real-world experiences, research, opinions, and visual journals. Cultivating perspectives for critical thinkers worldwide.</p>
+                </div>
+
+                <div class="footer-social-wrapper">
+                    <h4>Follow Us</h4>
+                    <div class="social-row">
+                        <!-- Facebook -->
+                        <a href="https://facebook.com/valolaivar.14" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/valleryyyyw?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <!-- X -->
+                        <a href="https://x.com/valleryyyyw" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="X">
+                            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/in/val-john-bryan-olaivar-498048330/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                        <!-- Email -->
+                        <a href="mailto:valjohnbryanolaivar@gmail.com" class="social-circle" aria-label="Email">
+                            <svg viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.036l-9.518 7.713-9.518-7.713zm5.694 6.788l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.201-1.059l4.623-3.746v9.458l-4.623-5.712z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 JohnBryan. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="index.html#privacy">Privacy Policy</a>
+                    <a href="index.html#terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        /* --- MOBILE NAVIGATION TOGGLE --- */
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('open');
+            navMenu.classList.toggle('open');
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.classList.remove('open');
+                navMenu.classList.remove('open');
+            });
+        });
+
+        /* --- STICKY NAV BACKGROUND --- */
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        /* --- IMMERSIVE DETAIL DRAWER CONTROLLER --- */
+        document.querySelectorAll('.btn-view-venture').forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.closest('.venture-card');
+                const fullBody = card.querySelector('.venture-full-body');
+                const svgIcon = this.querySelector('svg');
+                const isExpanded = fullBody.classList.contains('expanded');
+
+                if (isExpanded) {
+                    fullBody.classList.remove('expanded');
+                    fullBody.style.maxHeight = null;
+                    this.querySelector('span').innerText = 'View Details';
+                    svgIcon.style.transform = 'rotate(0deg)';
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    fullBody.classList.add('expanded');
+                    fullBody.style.maxHeight = fullBody.scrollHeight + "px";
+                    this.querySelector('span').innerText = 'Collapse';
+                    svgIcon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        /* --- CLIENT-SIDE REAL-TIME SEARCH & FILTER ENGINE --- */
+        const allVentures = Array.from(document.querySelectorAll('.venture-card'));
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const filterButtons = document.querySelectorAll('.submenu-btn');
+        const noResultsBlock = document.getElementById('noResultsBlock');
+
+        let activeCategory = 'all';
+
+        function collapseAllDrawers() {
+            allVentures.forEach(card => {
+                const fullBody = card.querySelector('.venture-full-body');
+                if (fullBody && fullBody.classList.contains('expanded')) {
+                    fullBody.classList.remove('expanded');
+                    fullBody.style.maxHeight = null;
+                    const btn = card.querySelector('.btn-view-venture');
+                    if (btn) {
+                        btn.querySelector('span').innerText = 'View Details';
+                        btn.querySelector('svg').style.transform = 'rotate(0deg)';
+                    }
+                }
+            });
+        }
+
+        function runVentureSearch() {
+            collapseAllDrawers();
+            const query = searchInput.value.toLowerCase().trim();
+            let matchesFound = 0;
+
+            allVentures.forEach(card => {
+                const categoryMatch = (activeCategory === 'all' || card.getAttribute('data-category') === activeCategory);
+                const searchKeys = card.getAttribute('data-searchable').toLowerCase();
+                const searchQueryMatch = (!query || searchKeys.includes(query));
+
+                if (categoryMatch && searchQueryMatch) {
+                    card.style.display = 'block';
+                    matchesFound++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (matchesFound === 0) {
+                noResultsBlock.style.display = 'block';
+            } else {
+                noResultsBlock.style.display = 'none';
+            }
+        }
+
+        // Filter button click handler
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                activeCategory = this.getAttribute('data-filter');
+                runVentureSearch();
+            });
+        });
+
+        // Search trigger event listeners
+        searchBtn.addEventListener('click', runVentureSearch);
+        searchInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                runVentureSearch();
+            }
+        });
+
+        /* --- SCROLL REVEAL ANIMATIONS --- */
+        const observerOptions = {
+            root: null,
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>

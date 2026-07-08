@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JohnBryan | Digital Workshop, Vlog & Creative Library</title>
+    
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES & THEMING --- */
+        :root {
+            --bg-dark: #07090e;
+            --bg-card: #0e131f;
+            --bg-accent: #151d30;
+            --primary: #6366f1; /* Indigo */
+            --secondary: #a855f7; /* Purple */
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- CSS RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- LAYOUT WRAPPER --- */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* --- SCROLL REVEAL TRANSITIONS --- */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: var(--transition-smooth);
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Delay helper classes for staggered entries */
+        .delay-1 { transition-delay: 0.15s; }
+        .delay-2 { transition-delay: 0.3s; }
+        .delay-3 { transition-delay: 0.45s; }
+
+        /* --- HEADER NAVIGATION --- */
+        header {
+            background-color: rgba(7, 9, 14, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.25rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+        }
+
+        header.scrolled {
+            padding: 0.9rem 0;
+            background-color: rgba(7, 9, 14, 0.95);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Brand & Logo on Left */
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1001;
+        }
+
+        .logo-img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+            transition: transform 0.4s ease;
+        }
+
+        .brand-logo:hover .logo-img {
+            transform: rotate(15deg) scale(1.05);
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+            background: linear-gradient(135deg, #ffffff 30%, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Nav Menu */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.75rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: #ffffff;
+        }
+
+        /* Mobile Hamburger Icon */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 5px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background-color: #ffffff;
+            transition: var(--transition-smooth);
+        }
+
+        /* Toggle Active Transformation */
+        .nav-toggle.open span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .nav-toggle.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav-toggle.open span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* --- HERO HEADER --- */
+        .hero {
+            min-height: 95vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 100px;
+            background: radial-gradient(circle at 80% 30%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 10% 80%, rgba(168, 85, 247, 0.08) 0%, transparent 40%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(0deg, var(--bg-dark) 0%, transparent 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 3.75rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 540px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: #ffffff;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.45);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Hero Featured Media Card */
+        .hero-media {
+            position: relative;
+        }
+
+        .video-box {
+            background-color: var(--bg-card);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            transition: var(--transition-smooth);
+        }
+
+        .video-box:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 30px 60px rgba(99, 102, 241, 0.15);
+        }
+
+        .thumb-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            background-image: url('http://googleusercontent.com/image_collection/image_retrieval/17007179837472772195_0');
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+        }
+
+        .thumb-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(7, 9, 14, 0.4);
+            transition: var(--transition-smooth);
+        }
+
+        .video-box:hover .thumb-wrapper::before {
+            background: rgba(7, 9, 14, 0.2);
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--bg-dark);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: var(--transition-smooth);
+        }
+
+        .play-button svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+            margin-left: 4px;
+        }
+
+        .video-box:hover .play-button {
+            transform: translate(-50%, -50%) scale(1.1);
+            background-color: #ffffff;
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.6);
+        }
+
+        .media-details {
+            padding: 1.75rem;
+        }
+
+        .badge {
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+
+        .media-details h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .media-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* --- WEBSITE INTRODUCTION --- */
+        .intro-section {
+            padding: 100px 0;
+            background-color: var(--bg-card);
+            position: relative;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .intro-section::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.05) 0%, transparent 70%);
+            top: -50px;
+            left: -100px;
+            pointer-events: none;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .intro-heading h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .intro-heading p {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            line-height: 1.25;
+            color: #ffffff;
+        }
+
+        .intro-text p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.8;
+            position: relative;
+            padding-left: 24px;
+            border-left: 3px solid var(--secondary);
+        }
+
+        /* --- IMAGE GALLERY SLIDER (Engaging Left/Right Carousel) --- */
+        .gallery-section {
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Slider Controls */
+        .slider-controls {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .ctrl-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .ctrl-btn:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .ctrl-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Slider Track Container */
+        .slider-viewport {
+            overflow: visible;
+            position: relative;
+        }
+
+        .slider-track {
+            display: flex;
+            gap: 1.75rem;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            width: max-content;
+        }
+
+        /* Individual Slider Cards */
+        .slide-card {
+            width: 360px;
+            height: 480px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transition: var(--transition-smooth);
+        }
+
+        .slide-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .slide-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(7, 9, 14, 0.95) 0%, rgba(7, 9, 14, 0.2) 60%, transparent 100%);
+            z-index: 2;
+        }
+
+        .slide-card-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            z-index: 3;
+            transform: translateY(15px);
+            transition: var(--transition-smooth);
+        }
+
+        .slide-card-info h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.35rem;
+        }
+
+        .slide-card-info p {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        /* Hover Zoom and Reveal states */
+        .slide-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
+        }
+
+        .slide-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .slide-card:hover .slide-card-info {
+            transform: translateY(0);
+        }
+
+        /* --- CURRENT RELEASES / CATEGORY SECTION --- */
+        .releases-section {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-card) 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .releases-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .releases-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1.2px;
+            margin-bottom: 0.75rem;
+        }
+
+        .releases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Release Cards */
+        .release-card {
+            background-color: var(--bg-dark);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .release-img-box {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .release-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .release-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(99, 102, 241, 0.25);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.1);
+        }
+
+        .release-card:hover .release-img-box img {
+            transform: scale(1.05);
+        }
+
+        .release-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .release-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .category-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--secondary);
+        }
+
+        .release-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .release-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.35;
+            margin-bottom: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .release-card:hover .release-title {
+            color: var(--primary);
+        }
+
+        .release-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1.75rem;
+            flex-grow: 1;
+        }
+
+        .release-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #ffffff;
+            transition: var(--transition-smooth);
+        }
+
+        .release-link svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            transition: var(--transition-smooth);
+        }
+
+        .release-card:hover .release-link {
+            color: var(--primary);
+        }
+
+        .release-card:hover .release-link svg {
+            transform: translateX(5px);
+        }
+
+        /* --- FAQ SECTION --- */
+        .faq-section {
+            padding: 100px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            background-color: var(--bg-dark);
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 5rem;
+        }
+
+        .faq-intro h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+
+        .faq-intro p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .faq-item {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .faq-question {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1rem;
+            user-select: none;
+        }
+
+        .faq-question svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--text-muted);
+            stroke-width: 2.5;
+            fill: none;
+            transition: var(--transition-smooth);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            background-color: rgba(255, 255, 255, 0.01);
+        }
+
+        .faq-answer p {
+            padding: 0 2rem 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* FAQ Open Styling */
+        .faq-item.open {
+            border-color: rgba(99, 102, 241, 0.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .faq-item.open .faq-question svg {
+            transform: rotate(180deg);
+            stroke: var(--primary);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #05070a;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 5rem 0 2.5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            align-items: start;
+        }
+
+        .footer-about {
+            max-width: 450px;
+        }
+
+        .footer-about .brand-logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-about p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-social-wrapper h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1.25rem;
+            text-align: right;
+        }
+
+        .social-row {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .social-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+
+        .social-circle svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .social-circle:hover {
+            color: #ffffff;
+            background-color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .footer-divider {
+            border: none;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-legal a {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-legal a:hover {
+            color: #ffffff;
+        }
+
+        .footer-copyright {
+            color: #4b5563;
+            font-size: 0.85rem;
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .cta-group {
+                justify-content: center;
+            }
+
+            .intro-grid, .faq-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .intro-text p {
+                padding-left: 0;
+                border-left: none;
+                border-top: 2px solid var(--secondary);
+                padding-top: 1.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2.5rem;
+            }
+
+            .footer-about {
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-social-wrapper h4 {
+                text-align: center;
+            }
+
+            .social-row {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Mobile Nav Dropdown */
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-dark);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                flex-direction: column;
+                gap: 0;
+                padding: 1.5rem 0;
+                transform: translateY(-150%);
+                opacity: 0;
+                transition: var(--transition-smooth);
+                z-index: 999;
+                pointer-events: none;
+            }
+
+            .nav-menu.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .nav-menu li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 1rem;
+                font-size: 1.05rem;
+                width: 100%;
+            }
+
+            .hero-content h1 {
+                font-size: 2.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION -->
+    <header id="mainHeader">
+        <div class="container nav-container">
+            <!-- Brand Logo Left -->
+            <a href="#" class="brand-logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+                <span class="brand-name">JohnBryan.</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#" class="nav-link active">Home</a></li>
+                    <li><a href="AcademicRelease.html" class="nav-link">Academic Release</a></li>
+                    <li><a href="opinion.html" class="nav-link">Opinions</a></li>
+                    <li><a href="stories.html" class="nav-link">Stories</a></li>
+                    <li><a href="business.html" class="nav-link">Business</a></li>
+                    <li><a href="pressrelease.html" class="nav-link">Press Release</a></li>
+                    <li><a href="#about" class="nav-link">About Us</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                </ul>
+            </nav>
+
+            <!-- Mobile Hamburger Toggle -->
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="badge">Official Port</span>
+                <h1>Welcome to <span>JohnBryan's</span> Creative Corner</h1>
+                <p>Welcome to my online archive, where academic critique, creative storytelling, commercial design, and global dialogue unite under one aesthetic roof.</p>
+                <div class="cta-group">
+                    <a href="#about" class="btn btn-primary">
+                        Read Story
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="#releases" class="btn btn-secondary">Current Releases</a>
+                </div>
+            </div>
+
+            <div class="hero-media">
+                <div class="video-box">
+                    <div class="thumb-wrapper">
+                        <div class="play-button">
+                            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                    </div>
+                    <div class="media-details">
+                        <span class="badge">Current Vlog</span>
+                        <h3>Crafting Digital Assets & Narratives</h3>
+                        <div class="media-meta">
+                            <span>Vlog #42</span>
+                            <span>•</span>
+                            <span>July 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRODUCTORY SECTION (Transitions on scroll) -->
+    <section class="intro-section scroll-reveal" id="about">
+        <div class="container intro-grid">
+            <div class="intro-heading">
+                <h2>The Workshop</h2>
+                <p>Curated Stories & Analyses</p>
+            </div>
+            <div class="intro-text">
+                <p>Welcome to my digital workshop, a creative space built for readers, thinkers, and explorers alike. This website is a dynamic library where different worlds of writing meet, share space, and tell stories. Here, you will find a curated collection of deep-dive academic papers, unfiltered personal reflections, and imaginative stories. It is also the central hub for our business updates, practical how-to guides, and community announcements. No matter what brought you here today, there is a corner of this site crafted just for you.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE LEFT/RIGHT SWIPEABLE IMAGE GALLERY -->
+    <section class="gallery-section scroll-reveal">
+        <div class="container">
+            <div class="gallery-header">
+                <div class="section-title">
+                    <h2>Creative Frames</h2>
+                    <p>Slide left or right to explore curated vlog aesthetics and scenes.</p>
+                </div>
+                <div class="slider-controls">
+                    <button class="ctrl-btn" id="prevSlide" aria-label="Previous image">
+                        <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                    </button>
+                    <button class="ctrl-btn" id="nextSlide" aria-label="Next image">
+                        <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="slider-viewport">
+                <div class="slider-track" id="sliderTrack">
+                    <!-- Slide 1 -->
+                    <div class="slide-card">
+                        <img src="images/image1.jpg" alt="Aesthetic setup dark lighting">
+                        <div class="slide-card-info">
+                            <p>Visual Suite</p>
+                            <h4>Workspace Vignettes</h4>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="slide-card">
+                        <img src="images/image2.jpg" alt="Minimalist books and research material">
+                        <div class="slide-card-info">
+                            <p>Academic</p>
+                            <h4>Quiet Library Stacks</h4>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="slide-card">
+                        <img src="images/image3.jpg" alt="Creative film camera gear">
+                        <div class="slide-card-info">
+                            <p>Hardware</p>
+                            <h4>Cinematographer Tools</h4>
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="slide-card">
+                        <img src="images/image4.jpg" alt="Warm study setup with papers">
+                        <div class="slide-card-info">
+                            <p>Stories</p>
+                            <h4>Writing Archives</h4>
+                        </div>
+                    </div>
+                    <!-- Slide 5 -->
+                    <div class="slide-card">
+                        <img src="images/image5.jpg" alt="Minimal laptop setup">
+                        <div class="slide-card-info">
+                            <p>Creative</p>
+                            <h4>Content Creation Hub</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CURRENT ARTICLES / RELEASE TRACKS SECTION -->
+    <section class="releases-section scroll-reveal" id="releases">
+        <div class="container">
+            <div class="releases-header">
+                <span class="badge" style="margin-bottom: 0.5rem;">The Editorial</span>
+                <h2>Current Releases</h2>
+                <p>Select your direction. Access the current and featured releases from each branch of the library.</p>
+            </div>
+
+            <div class="releases-grid">
+                <!-- Academic Release -->
+                <div class="release-card scroll-reveal delay-1">
+                    <div class="release-img-box">
+                        <img src="http://googleusercontent.com/image_collection/image_retrieval/733150485002821931_0" alt="Academic papers stack">
+                    </div>
+                    <div class="release-content">
+                        <div class="release-meta">
+                            <span class="category-tag">Academic Release</span>
+                            <span class="release-date">May 2022</span>
+                        </div>
+                        <h3 class="release-title">Boop to the Future: The Modernization of the King of the Road in Bulacan</h3>
+                        <p class="release-desc">A qualitative case study by Val John Bryan P. Olaivar investigating commuter and driver perceptions on the transition to modern e-jeepneys.</p>
+                        <a href="AcademicRelease.html" class="release-link">
+                            Read Academic Article
+                            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Opinions -->
+                <div class="release-card scroll-reveal delay-2">
+                    <div class="release-img-box">
+                        <img src="http://googleusercontent.com/image_collection/image_retrieval/17007179837472772195_1" alt="Writing setup opinion visual">
+                    </div>
+                    <div class="release-content">
+                        <div class="release-meta">
+                            <span class="category-tag">Opinions</span>
+                            <span class="release-date">June 2026</span>
+                        </div>
+                        <h3 class="release-title">Algorithmic Liberty: The Creator Thesis</h3>
+                        <p class="release-desc">My unfiltered personal reflections regarding the paradigm shift towards direct-to-consumer publication platforms.</p>
+                        <a href="#" class="release-link">
+                            Read Opinion Piece
+                            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Stories -->
+                <div class="release-card scroll-reveal delay-3">
+                    <div class="release-img-box">
+                        <img src="http://googleusercontent.com/image_collection/image_retrieval/733150485002821931_3" alt="Cozy storyteller aesthetic">
+                    </div>
+                    <div class="release-content">
+                        <div class="release-meta">
+                            <span class="category-tag">Stories</span>
+                            <span class="release-date">May 2026</span>
+                        </div>
+                        <h3 class="release-title">Chasing Shadows in Golden Hour</h3>
+                        <p class="release-desc">An imaginative narrative depicting early morning cinematography travels through metropolitan urban landscapes.</p>
+                        <a href="#" class="release-link">
+                            Read Creative Story
+                            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Business -->
+                <div class="release-card scroll-reveal delay-1">
+                    <div class="release-img-box">
+                        <img src="http://googleusercontent.com/image_collection/image_retrieval/17007179837472772195_0" alt="Tech setup business collaboration">
+                    </div>
+                    <div class="release-content">
+                        <div class="release-meta">
+                            <span class="category-tag">Business</span>
+                            <span class="release-date">April 2026</span>
+                        </div>
+                        <h3 class="release-title">Vlog Production Scaling Models</h3>
+                        <p class="release-desc">A structured operational playbook outlining monetisation strategies, content cycles, and platform risk distributions.</p>
+                        <a href="#" class="release-link">
+                            Open Playbook
+                            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Press Release -->
+                <div class="release-card scroll-reveal delay-2">
+                    <div class="release-img-box">
+                        <img src="http://googleusercontent.com/image_collection/image_retrieval/17007179837472772195_2" alt="Media mic press setup">
+                    </div>
+                    <div class="release-content">
+                        <div class="release-meta">
+                            <span class="category-tag">Press Release</span>
+                            <span class="release-date">March 2026</span>
+                        </div>
+                        <h3 class="release-title">2026 Platform Partnership Announcement</h3>
+                        <p class="release-desc">Official community notifications, corporate structural adjustments, and upcoming syndication program milestones.</p>
+                        <a href="#" class="release-link">
+                            View Press Announcement
+                            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- About Us / Creator Journey -->
+                <div class="release-card scroll-reveal delay-3">
+                    <div class="release-img-box">
+                        <img src="http://googleusercontent.com/image_collection/image_retrieval/733150485002821931_2" alt="Creator workspace portrait">
+                    </div>
+                    <div class="release-content">
+                        <div class="release-meta">
+                            <span class="category-tag">About Release</span>
+                            <span class="release-date">Introduction</span>
+                        </div>
+                        <h3 class="release-title">Behind the Lens with Bryan</h3>
+                        <p class="release-desc">A deep narrative behind JohnBryan - exploring how a simple design workshop transformed into a diverse platform.</p>
+                        <a href="#" class="release-link">
+                            Learn About Us
+                            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section scroll-reveal" id="faq">
+        <div class="container faq-grid">
+            <div class="faq-intro">
+                <span class="badge">Inquiries</span>
+                <h2>Frequently Asked Questions</h2>
+                <p>Have inquiries regarding licensing, writing syndication, production pipelines, or content partnerships? Find the answers here.</p>
+                <a href="mailto:valjohnbryanolaivar@gmail.com" class="btn btn-secondary">Get In Touch</a>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How often do you post new content?</span>
+                        <svg viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We aim to publish dynamic updates bi-weekly, alongside monthly academic research papers and weekly opinion posts depending on ongoing project schedules.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Where you located?</span>
+                        <svg viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p>JohnBryan office is located at Novaliches, Quezon City.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can I syndicate or republish your stories?</span>
+                        <svg viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p>All creative stories, photography assets, and opinion essays remain under active copyright. Licensing and republishing inquires can be channeled through corporate partnerships.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How can we negotiate commercial sponsorships?</span>
+                        <svg viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p>For strategic partnerships, please head down to our social channels or contact our creative management hub directly via valjohnbryanolaivar@gmail.com.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="brand-logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+                        <span class="brand-name">JohnBryan.</span>
+                    </a>
+                    <p>A multi-disciplinary laboratory documenting real-world experiences, research, opinions, and visual journals. Cultivating perspectives for critical thinkers worldwide.</p>
+                </div>
+
+                <div class="footer-social-wrapper">
+                    <h4>Follow Us</h4>
+                    <div class="social-row">
+                        <!-- Facebook -->
+                        <a href="https://facebook.com/valolaivar.14" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/valleryyyyw?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <!-- X -->
+                        <a href="https://x.com/valleryyyyw" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="X">
+                            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/in/val-john-bryan-olaivar-498048330/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                        <!-- Email -->
+                        <a href="mailto:valjohnbryanolaivar@gmail.com" class="social-circle" aria-label="Email">
+                            <svg viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.036l-9.518 7.713-9.518-7.713zm5.694 6.788l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.201-1.059l4.623-3.746v9.458l-4.623-5.712z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 JohnBryan. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        /* --- MOBILE NAVIGATION TOGGLE --- */
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('open');
+            navMenu.classList.toggle('open');
+        });
+
+        // Close menu when clicking a link on mobile
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.classList.remove('open');
+                navMenu.classList.remove('open');
+            });
+        });
+
+        /* --- STICKY NAV BACKGROUND --- */
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        /* --- ACCORDION FAQ CONTROLLERS --- */
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const answer = item.querySelector('.faq-answer');
+                const isOpen = item.classList.contains('open');
+
+                // Close all other open items
+                faqItems.forEach(otherItem => {
+                    if(otherItem !== item) {
+                        otherItem.classList.remove('open');
+                        otherItem.querySelector('.faq-answer').style.maxHeight = null;
+                    }
+                });
+
+                // Toggle selected item
+                if (isOpen) {
+                    item.classList.remove('open');
+                    answer.style.maxHeight = null;
+                } else {
+                    item.classList.add('open');
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                }
+            });
+        });
+
+        /* --- INTERACTIVE LEFT/RIGHT IMAGE SLIDER --- */
+        const track = document.getElementById('sliderTrack');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        
+        let slidePosition = 0;
+        const slideWidth = 360 + 28; // Card width + gap (in px)
+        const visibleWidth = document.querySelector('.slider-viewport').offsetWidth;
+
+        // Dynamic limits calculation
+        function getMaxScroll() {
+            const trackWidth = track.scrollWidth;
+            const viewportWidth = document.querySelector('.slider-viewport').getBoundingClientRect().width;
+            return Math.max(0, trackWidth - viewportWidth);
+        }
+
+        nextBtn.addEventListener('click', () => {
+            const maxScroll = getMaxScroll();
+            slidePosition += slideWidth;
+            
+            if (slidePosition > maxScroll) {
+                slidePosition = maxScroll; // lock to end
+            }
+            track.style.transform = `translateX(-${slidePosition}px)`;
+        });
+
+        prevBtn.addEventListener('click', () => {
+            slidePosition -= slideWidth;
+            if (slidePosition < 0) {
+                slidePosition = 0; // lock to start
+            }
+            track.style.transform = `translateX(-${slidePosition}px)`;
+        });
+
+        // Handle resize boundary updates safely
+        window.addEventListener('resize', () => {
+            const maxScroll = getMaxScroll();
+            if (slidePosition > maxScroll) {
+                slidePosition = maxScroll;
+                track.style.transform = `translateX(-${slidePosition}px)`;
+            }
+        });
+
+        /* --- SCROLL ANIMATION (INTERSECTION OBSERVER) --- */
+        const observerOptions = {
+            root: null,
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
